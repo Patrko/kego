@@ -1,0 +1,277 @@
+{
+  "kego": {
+    "name": "Kego", "title": "The Last Boxer", "hp": 100, "power": 1.0, "speed": 1.0, "stamina": 100,
+    "look": {"skin": "#c68642", "hair": "#1a1410", "hair_style": "spiky", "band": "#e04848", "gloves": "#d83030", "shorts": "#b02828", "shoes": "#f0f0f0"},
+    "ai": {"aggression": 0.6, "reaction": 0.3, "guard": 0.5, "dodge": 0.2, "combo": 0.5},
+    "techniques": ["guard", "dash", "duck", "uppercut", "body_blow", "counter"]
+  },
+  "daro": {
+    "name": "Daro", "title": "The Lantern", "hp": 120, "power": 1.15, "speed": 1.05, "stamina": 110,
+    "look": {"skin": "#b07040", "hair": "#2a2018", "hair_style": "short", "beard": "#2a2018", "gloves": "#f0c040", "shorts": "#202020", "belt": "#f0c040", "shoes": "#202020"},
+    "ai": {"aggression": 0.55, "reaction": 0.25, "guard": 0.6, "dodge": 0.2, "combo": 0.6},
+    "techniques": ["guard", "dash", "duck", "uppercut", "body_blow", "counter", "lantern_rush"]
+  },
+  "sparring_tom": {
+    "name": "Tom", "title": "Sparring Partner", "hp": 60, "power": 0.6, "speed": 0.9, "reward": 0, "bg": "old_arena", "music": "street",
+    "look": {"skin": "#e0b090", "hair": "#a06030", "hair_style": "short", "gloves": "#3060c0", "shorts": "#3060c0", "top": "#d0d0d0"},
+    "ai": {"aggression": 0.25, "reaction": 0.6, "guard": 0.2, "passive": true}
+  },
+  "valen_young": {
+    "name": "Valen Crowe", "title": "Rising Star", "hp": 500, "power": 1.4, "speed": 1.05, "bg": "old_arena", "music": "boss", "versus": false,
+    "look": {"skin": "#e8c8b0", "hair": "#d8d8e8", "hair_style": "slick", "gloves": "#1a1a2a", "shorts": "#4a2a7a", "belt": "#b08aff", "aura": "#9a6aff"},
+    "ai": {"aggression": 0.7, "reaction": 0.25, "guard": 0.7, "dodge": 0.3, "combo": 0.5, "power_rate": 0.5},
+    "powers": [
+      {"id": "pull", "kind": "pull", "name": "GRAVITY PULL", "dmg": 12, "cd": 5.0, "color": "#9a6aff"},
+      {"id": "crush", "kind": "crush", "name": "GRAVITY WELL", "dmg": 14, "cd": 4.0, "color": "#9a6aff", "radius": 18}
+    ]
+  },
+  "punk_dex": {
+    "name": "Dex", "title": "Spark Punk", "hp": 70, "power": 0.75, "speed": 0.95, "reward": 60, "bg": "street_night", "music": "street",
+    "look": {"skin": "#e0b090", "hair": "#ff7a20", "hair_style": "mohawk", "top": "#2a2a2a", "gloves": "#5a3a2a", "shorts": "#3a3a5a", "pants": "#3a3a5a"},
+    "ai": {"aggression": 0.45, "reaction": 0.5, "guard": 0.15, "dodge": 0.05, "combo": 0.15, "power_rate": 0.35, "range": 60},
+    "powers": [{"id": "fireball", "kind": "projectile", "elem": "fire", "name": "FIREBALL", "dmg": 7, "cd": 4.0, "speed": 130, "color": "#ff8030"}]
+  },
+  "punk_lugo": {
+    "name": "Lugo", "title": "Spark Punk", "hp": 95, "power": 0.85, "speed": 0.8, "reward": 70, "bg": "street_night", "music": "street",
+    "look": {"skin": "#8a5a3a", "hair": "#1a1410", "hair_style": "buzz", "top": "#5a2a2a", "gloves": "#3a3a3a", "shorts": "#2a2a2a", "pants": "#2a2a3a", "build": "big"},
+    "ai": {"aggression": 0.5, "reaction": 0.5, "guard": 0.2, "combo": 0.2, "power_rate": 0.3, "moves": {"cross": 3, "hook": 4, "jab": 2}},
+    "powers": [{"id": "skin", "kind": "armor", "name": "TOUGH SKIN", "dur": 3.0, "cd": 9.0, "color": "#c8c0b0"}]
+  },
+  "punk_jett": {
+    "name": "Jett", "title": "Sparky", "hp": 100, "power": 0.9, "speed": 1.05, "reward": 90, "bg": "rain_street", "music": "tension",
+    "look": {"skin": "#d8a880", "hair": "#f0e060", "hair_style": "spiky", "top": "#2a3a6a", "gloves": "#f0e060", "shorts": "#1a1a2a", "pants": "#1a1a2a", "aura": "#ffe060"},
+    "ai": {"aggression": 0.5, "reaction": 0.42, "guard": 0.3, "dodge": 0.1, "combo": 0.3, "power_rate": 0.4, "range": 50},
+    "powers": [
+      {"id": "bolt", "kind": "projectile", "elem": "bolt", "name": "SPARK BOLT", "dmg": 7, "cd": 3.5, "speed": 190, "color": "#ffe060"},
+      {"id": "strike", "kind": "lightning", "name": "THUNDER", "dmg": 9, "cd": 7.0, "color": "#ffe060"}
+    ]
+  },
+  "gym_tess": {
+    "name": "Old Tess", "title": "Retired Champ", "hp": 100, "power": 0.8, "speed": 1.0, "reward": 80, "bg": "gym", "music": "calm",
+    "look": {"skin": "#a06a48", "hair": "#c8c8c8", "hair_style": "bun", "top": "#3a6a4a", "gloves": "#3a6a4a", "shorts": "#202020"},
+    "ai": {"aggression": 0.35, "reaction": 0.35, "guard": 0.75, "dodge": 0.15, "combo": 0.4}
+  },
+  "rook_1": {
+    "name": "Rook", "title": "Stone Skin", "hp": 130, "power": 1.0, "speed": 0.9, "reward": 150, "bg": "gym", "music": "fight",
+    "look": {"skin": "#8a5a3a", "hair": "#2a2020", "hair_style": "buzz", "gloves": "#7a7a7a", "shorts": "#5a5a6a", "build": "big", "scar": true},
+    "ai": {"aggression": 0.55, "reaction": 0.38, "guard": 0.35, "combo": 0.35, "power_rate": 0.4, "moves": {"jab": 2, "cross": 3, "hook": 3, "body": 2}},
+    "powers": [
+      {"id": "stone", "kind": "armor", "name": "STONE SKIN", "dur": 3.5, "cd": 9.0},
+      {"id": "quake", "kind": "slam", "name": "ROCK DROP", "dmg": 9, "cd": 7.0, "color": "#a89070"}
+    ]
+  },
+  "pit_needle": {
+    "name": "Needle", "title": "Speed Spark", "hp": 85, "power": 0.9, "speed": 1.25, "reward": 110, "bg": "pit", "music": "street",
+    "look": {"skin": "#f0c8a8", "hair": "#20a0a0", "hair_style": "ponytail", "top": "#1a1a1a", "gloves": "#20a0a0", "shorts": "#1a1a1a", "build": "slim"},
+    "ai": {"aggression": 0.6, "reaction": 0.3, "guard": 0.25, "dodge": 0.3, "combo": 0.45, "power_rate": 0.45, "range": 40},
+    "powers": [{"id": "rush", "kind": "dash_strike", "name": "NEEDLE RUSH", "dmg": 9, "cd": 4.0, "color": "#40e0e0"}]
+  },
+  "pit_blaze": {
+    "name": "Blaze Corrin", "title": "Fire Spark", "hp": 105, "power": 1.0, "speed": 1.0, "reward": 120, "bg": "pit", "music": "fight",
+    "look": {"skin": "#d8a070", "hair": "#d03010", "hair_style": "spiky", "gloves": "#ff8030", "shorts": "#5a1a0a", "aura": "#ff6020"},
+    "ai": {"aggression": 0.5, "reaction": 0.38, "guard": 0.3, "dodge": 0.1, "combo": 0.35, "power_rate": 0.45, "range": 55},
+    "powers": [
+      {"id": "fireball", "kind": "projectile", "elem": "fire", "name": "FIREBALL", "dmg": 8, "cd": 3.0, "speed": 150, "color": "#ff8030"},
+      {"id": "lowfire", "kind": "projectile", "elem": "fire", "name": "GROUND FLAME", "dmg": 8, "cd": 5.0, "speed": 120, "h": "low", "color": "#ff5020"}
+    ]
+  },
+  "pit_tomo": {
+    "name": "Bulk Tomo", "title": "Mass Spark", "hp": 150, "power": 1.15, "speed": 0.75, "reward": 130, "bg": "pit", "music": "fight", "walk": 0.8,
+    "look": {"skin": "#e0b090", "hair": "#1a1410", "hair_style": "bald", "gloves": "#4a4a4a", "shorts": "#6a1a1a", "build": "huge"},
+    "ai": {"aggression": 0.5, "reaction": 0.5, "guard": 0.25, "combo": 0.2, "power_rate": 0.4, "moves": {"hook": 4, "cross": 3, "upper": 2, "jab": 1}},
+    "powers": [
+      {"id": "slam", "kind": "slam", "name": "BODY SLAM", "dmg": 11, "cd": 6.0, "color": "#a89070"},
+      {"id": "mass", "kind": "armor", "name": "HEAVY MASS", "dur": 3.0, "cd": 10.0}
+    ]
+  },
+  "pit_moth": {
+    "name": "Mirror Moth", "title": "Echo Spark", "hp": 90, "power": 0.85, "speed": 1.1, "reward": 130, "bg": "pit", "music": "tension",
+    "look": {"skin": "#d8c8e8", "hair": "#e8e8f8", "hair_style": "long", "top": "#4a3a6a", "gloves": "#c8a8f8", "shorts": "#2a1a3a", "mask": "#c8a8f8"},
+    "ai": {"aggression": 0.45, "reaction": 0.36, "guard": 0.35, "dodge": 0.25, "combo": 0.35, "power_rate": 0.45, "range": 50},
+    "powers": [
+      {"id": "echo", "kind": "clones", "name": "ECHOES", "dmg": 7, "cd": 5.0, "count": 2, "color": "#b080ff"},
+      {"id": "flutter", "kind": "teleport", "name": "FLUTTER", "dmg": 8, "cd": 6.0, "color": "#c8a8f8"}
+    ]
+  },
+  "pit_hex": {
+    "name": "Mother Hex", "title": "Queen of the Pit", "hp": 140, "power": 1.0, "speed": 0.95, "reward": 220, "rounds": 3, "bg": "pit", "music": "boss",
+    "look": {"skin": "#a07858", "hair": "#4a1a5a", "hair_style": "hood", "top": "#3a1a4a", "gloves": "#8a3aaa", "shorts": "#3a1a4a", "pants": "#2a1a2a", "aura": "#a040ff"},
+    "ai": {"aggression": 0.45, "reaction": 0.32, "guard": 0.45, "dodge": 0.15, "combo": 0.35, "power_rate": 0.5, "range": 60},
+    "powers": [
+      {"id": "hexorb", "kind": "projectile", "elem": "hex", "name": "HEX", "dmg": 7, "cd": 4.0, "speed": 110, "hex": 4.0, "color": "#a040ff"},
+      {"id": "mend", "kind": "heal", "name": "BLOOD MEND", "amount": 25, "cd": 12.0, "color": "#ff4080"}
+    ]
+  },
+  "trial_nell": {
+    "name": "Frostbite Nell", "title": "Ice Spark", "hp": 120, "power": 1.0, "speed": 1.0, "reward": 170, "rounds": 3, "bg": "arena_small", "music": "fight",
+    "look": {"skin": "#f0d8c8", "hair": "#a0e0ff", "hair_style": "ponytail", "top": "#e0f0ff", "gloves": "#80c8f0", "shorts": "#3060a0"},
+    "ai": {"aggression": 0.45, "reaction": 0.34, "guard": 0.4, "dodge": 0.15, "combo": 0.35, "power_rate": 0.45, "range": 50},
+    "powers": [
+      {"id": "shard", "kind": "projectile", "elem": "ice", "name": "ICE SHARD", "dmg": 7, "cd": 3.5, "speed": 170, "slow": 1.5, "color": "#a0e0ff"},
+      {"id": "breath", "kind": "breath", "name": "FROST BREATH", "dmg": 6, "cd": 6.0, "slow": 2.5, "color": "#c8f0ff"}
+    ]
+  },
+  "trial_pip": {
+    "name": "Pip", "title": "The Jumper", "hp": 110, "power": 0.95, "speed": 1.15, "reward": 170, "rounds": 3, "bg": "arena_small", "music": "street",
+    "look": {"skin": "#e8b890", "hair": "#40c040", "hair_style": "cap", "extra_col": "#e04040", "top": "#f0f0f0", "gloves": "#40c040", "shorts": "#2a2a2a", "build": "slim"},
+    "ai": {"aggression": 0.55, "reaction": 0.3, "guard": 0.3, "dodge": 0.3, "combo": 0.4, "power_rate": 0.5, "range": 45},
+    "powers": [{"id": "jump", "kind": "teleport", "name": "JUMP", "dmg": 9, "cd": 3.5, "color": "#60ff60"}]
+  },
+  "trial_gorr": {
+    "name": "Iron Gorr", "title": "Metal Spark", "hp": 170, "power": 1.15, "speed": 0.8, "reward": 190, "rounds": 3, "bg": "arena_small", "music": "fight", "walk": 0.85,
+    "look": {"skin": "#9a9aa8", "hair": "#4a4a5a", "hair_style": "bald", "gloves": "#5a5a6a", "shorts": "#8a4a1a", "build": "huge", "visor": "#ff4040"},
+    "ai": {"aggression": 0.5, "reaction": 0.42, "guard": 0.4, "combo": 0.25, "power_rate": 0.4, "moves": {"hook": 4, "cross": 3, "body": 2, "upper": 2}},
+    "powers": [
+      {"id": "iron", "kind": "armor", "name": "IRON BODY", "dur": 4.0, "cd": 9.0},
+      {"id": "stomp", "kind": "slam", "name": "IRON STOMP", "dmg": 11, "cd": 6.0, "color": "#b0b0c0"}
+    ]
+  },
+  "rook_2": {
+    "name": "Rook", "title": "Avalanche", "hp": 190, "power": 1.2, "speed": 0.95, "reward": 280, "rounds": 3, "bg": "arena_small", "music": "boss",
+    "look": {"skin": "#8a5a3a", "hair": "#2a2020", "hair_style": "buzz", "gloves": "#7a7a7a", "shorts": "#3a3a4a", "build": "big", "scar": true, "aura": "#a89070"},
+    "ai": {"aggression": 0.55, "reaction": 0.3, "guard": 0.5, "dodge": 0.15, "combo": 0.45, "power_rate": 0.45, "moves": {"jab": 2, "cross": 3, "hook": 3, "body": 2, "upper": 1}},
+    "powers": [
+      {"id": "stone", "kind": "armor", "name": "STONE SKIN", "dur": 4.0, "cd": 8.0},
+      {"id": "quake", "kind": "slam", "name": "AVALANCHE", "dmg": 11, "cd": 6.0, "color": "#a89070"},
+      {"id": "charge", "kind": "dash_strike", "name": "BOULDER CHARGE", "dmg": 11, "cd": 6.0, "color": "#c8a878"}
+    ]
+  },
+  "league_oda": {
+    "name": "Thunderclap Oda", "title": "Storm Spark", "hp": 170, "power": 1.15, "speed": 1.05, "reward": 260, "rounds": 3, "bg": "arena_league", "music": "fight",
+    "look": {"skin": "#c89068", "hair": "#ffffff", "hair_style": "afro", "top": "#f0d040", "gloves": "#2a2a8a", "shorts": "#2a2a8a", "aura": "#ffe060"},
+    "ai": {"aggression": 0.5, "reaction": 0.3, "guard": 0.45, "dodge": 0.2, "combo": 0.4, "power_rate": 0.5, "range": 55},
+    "powers": [
+      {"id": "storm", "kind": "lightning", "name": "STORM CALL", "dmg": 11, "cd": 5.0, "count": 2, "color": "#ffe060"},
+      {"id": "bolt", "kind": "projectile", "elem": "bolt", "name": "CLAP", "dmg": 9, "cd": 3.5, "speed": 200, "color": "#ffe060"}
+    ]
+  },
+  "league_mirage": {
+    "name": "Mirage", "title": "Echo Spark", "hp": 160, "power": 1.1, "speed": 1.15, "reward": 260, "rounds": 3, "bg": "arena_league", "music": "tension",
+    "look": {"skin": "#e8d0c0", "hair": "#2a2a4a", "hair_style": "long", "top": "#8a5ac8", "gloves": "#d8b8ff", "shorts": "#2a1a4a", "mask": "#d8b8ff"},
+    "ai": {"aggression": 0.5, "reaction": 0.28, "guard": 0.4, "dodge": 0.35, "combo": 0.45, "power_rate": 0.5, "range": 50},
+    "powers": [
+      {"id": "echo", "kind": "clones", "name": "HALL OF MIRRORS", "dmg": 9, "cd": 5.0, "count": 3, "color": "#c090ff"},
+      {"id": "blink", "kind": "blink_combo", "name": "MIRAGE STEP", "dmg": 10, "cd": 6.0, "color": "#d8b8ff"}
+    ]
+  },
+  "league_sato": {
+    "name": "Sato", "title": "The Wall", "hp": 210, "power": 1.1, "speed": 0.9, "reward": 280, "rounds": 3, "bg": "arena_league", "music": "fight",
+    "look": {"skin": "#d8b088", "hair": "#1a1a1a", "hair_style": "bun", "gloves": "#30a060", "shorts": "#105a30", "build": "big", "beard": "#1a1a1a"},
+    "ai": {"aggression": 0.4, "reaction": 0.3, "guard": 0.7, "dodge": 0.1, "combo": 0.4, "power_rate": 0.4},
+    "powers": [
+      {"id": "wall", "kind": "armor", "name": "JADE WALL", "dur": 4.0, "cd": 8.0},
+      {"id": "regen", "kind": "heal", "name": "REGROWTH", "amount": 30, "cd": 11.0, "color": "#40ff80"}
+    ]
+  },
+  "kade_boosted": {
+    "name": "Kade", "title": "Boosted", "hp": 200, "power": 1.25, "speed": 1.1, "reward": 320, "rounds": 3, "bg": "arena_league", "music": "boss",
+    "look": {"skin": "#c8a080", "hair": "#40ff80", "hair_style": "spiky", "gloves": "#1a5a2a", "shorts": "#0a2a1a", "aura": "#40ff80", "eyes": "#40ff80"},
+    "ai": {"aggression": 0.7, "reaction": 0.28, "guard": 0.3, "dodge": 0.15, "combo": 0.55, "power_rate": 0.5},
+    "powers": [
+      {"id": "lunge", "kind": "dash_strike", "name": "FERAL LUNGE", "dmg": 12, "cd": 4.0, "color": "#40ff80"},
+      {"id": "boost", "kind": "surge", "name": "BOOSTER SURGE", "at": 0.5, "mult": 1.3, "speed_mult": 1.2, "aura": "#80ff40", "line": "MORE... I NEED MORE!"}
+    ]
+  },
+  "goon_vex": {
+    "name": "Vex", "title": "League Enforcer", "hp": 150, "power": 1.05, "speed": 1.0, "reward": 220, "bg": "burning_gym", "music": "boss",
+    "look": {"skin": "#d8b090", "hair": "#1a1a1a", "hair_style": "slick", "top": "#1a1a2a", "gloves": "#1a1a2a", "shorts": "#1a1a2a", "pants": "#1a1a2a", "glasses": true},
+    "ai": {"aggression": 0.6, "reaction": 0.3, "guard": 0.4, "dodge": 0.15, "combo": 0.45, "power_rate": 0.5, "range": 55},
+    "powers": [
+      {"id": "fireball", "kind": "projectile", "elem": "fire", "name": "ARSON", "dmg": 10, "cd": 3.0, "speed": 160, "color": "#ff6020"},
+      {"id": "lowfire", "kind": "projectile", "elem": "fire", "name": "FLOOR FIRE", "dmg": 9, "cd": 4.5, "speed": 130, "h": "low", "color": "#ff4010"}
+    ]
+  },
+  "goon_rask": {
+    "name": "Rask", "title": "League Enforcer", "hp": 190, "power": 1.2, "speed": 0.95, "reward": 240, "bg": "rain_street", "music": "boss",
+    "look": {"skin": "#a07050", "hair": "#1a1a1a", "hair_style": "buzz", "top": "#1a1a2a", "gloves": "#1a1a2a", "shorts": "#1a1a2a", "pants": "#1a1a2a", "build": "big", "glasses": true},
+    "ai": {"aggression": 0.6, "reaction": 0.3, "guard": 0.45, "combo": 0.4, "power_rate": 0.45},
+    "powers": [
+      {"id": "ram", "kind": "dash_strike", "name": "BATTERING RAM", "dmg": 12, "cd": 4.5, "color": "#c0c0c0"},
+      {"id": "plate", "kind": "armor", "name": "PLATED", "dur": 3.5, "cd": 9.0}
+    ]
+  },
+  "spark_kego": {
+    "name": "Spark Kego", "title": "What If", "hp": 180, "power": 1.1, "speed": 1.15, "reward": 300, "rounds": 3, "bg": "dream", "music": "boss",
+    "look": {"skin": "#c68642", "hair": "#f0f0f0", "hair_style": "spiky", "band": "#9a40ff", "gloves": "#5a20a0", "shorts": "#2a0a4a", "shoes": "#1a1a1a", "aura": "#c060ff", "eyes": "#ff40ff"},
+    "ai": {"aggression": 0.6, "reaction": 0.26, "guard": 0.5, "dodge": 0.3, "combo": 0.55, "power_rate": 0.5},
+    "powers": [
+      {"id": "wish", "kind": "projectile", "elem": "dark", "name": "WISH FIRE", "dmg": 10, "cd": 3.0, "speed": 170, "color": "#c060ff"},
+      {"id": "step", "kind": "teleport", "name": "EASY ROAD", "dmg": 11, "cd": 5.0, "color": "#c060ff"},
+      {"id": "dash", "kind": "dash_strike", "name": "BORROWED SPEED", "dmg": 12, "cd": 5.0, "color": "#c060ff"}
+    ]
+  },
+  "lab_guard": {
+    "name": "Unit 7", "title": "Lab Security", "hp": 170, "power": 1.2, "speed": 1.0, "reward": 240, "bg": "lab", "music": "tension",
+    "look": {"skin": "#c8a888", "hair": "#2a2a2a", "hair_style": "buzz", "top": "#d8e0e0", "gloves": "#2a6a6a", "shorts": "#2a3a3a", "pants": "#2a3a3a", "visor": "#40ffc0"},
+    "ai": {"aggression": 0.55, "reaction": 0.28, "guard": 0.5, "dodge": 0.15, "combo": 0.4, "power_rate": 0.45, "range": 55},
+    "powers": [
+      {"id": "taser", "kind": "projectile", "elem": "bolt", "name": "STUN ROUND", "dmg": 9, "cd": 3.0, "speed": 210, "slow": 1.0, "color": "#40ffc0"},
+      {"id": "taserlow", "kind": "projectile", "elem": "bolt", "name": "LOW ROUND", "dmg": 9, "cd": 4.0, "speed": 190, "h": "low", "color": "#40ffc0"}
+    ]
+  },
+  "lab_twins": {
+    "name": "The Coil Twins", "title": "Lab Security", "hp": 170, "power": 1.12, "speed": 1.1, "reward": 260, "rounds": 3, "bg": "lab", "music": "boss",
+    "look": {"skin": "#f0d0b0", "hair": "#40c0ff", "hair_style": "short", "top": "#20304a", "gloves": "#40c0ff", "shorts": "#20304a", "aura": "#40c0ff"},
+    "ai": {"aggression": 0.55, "reaction": 0.27, "guard": 0.45, "dodge": 0.25, "combo": 0.45, "power_rate": 0.5, "range": 55},
+    "powers": [
+      {"id": "twin", "kind": "clones", "name": "TWIN COIL", "dmg": 10, "cd": 5.0, "count": 2, "color": "#40c0ff"},
+      {"id": "arc", "kind": "lightning", "name": "ARC FIELD", "dmg": 11, "cd": 6.0, "count": 2, "color": "#80e0ff"}
+    ]
+  },
+  "volt": {
+    "name": "Volt", "title": "Hadley's Hound", "hp": 230, "power": 1.2, "speed": 1.1, "reward": 380, "rounds": 3, "bg": "lab", "music": "boss",
+    "look": {"skin": "#b88868", "hair": "#ffe040", "hair_style": "mohawk", "top": "#1a1a1a", "gloves": "#ffe040", "shorts": "#1a1a1a", "build": "big", "visor": "#ffe040", "aura": "#ffe040"},
+    "ai": {"aggression": 0.6, "reaction": 0.25, "guard": 0.5, "dodge": 0.2, "combo": 0.5, "power_rate": 0.55, "range": 50},
+    "powers": [
+      {"id": "storm", "kind": "lightning", "name": "HIGH VOLTAGE", "dmg": 12, "cd": 5.0, "count": 3, "color": "#ffe040"},
+      {"id": "dash", "kind": "dash_strike", "name": "LIVE WIRE", "dmg": 13, "cd": 4.5, "color": "#ffe040"},
+      {"id": "boost", "kind": "surge", "name": "OVERCHARGE", "at": 0.4, "mult": 1.2, "speed_mult": 1.15, "aura": "#ffffff", "line": "THE CHAIRMAN DOESN'T LOSE."}
+    ]
+  },
+  "semi_ilse": {
+    "name": "Ilse", "title": "The Frost Queen", "hp": 220, "power": 1.2, "speed": 1.05, "reward": 400, "rounds": 3, "bg": "arena_league", "music": "boss",
+    "look": {"skin": "#f4e0d8", "hair": "#e8f8ff", "hair_style": "crown", "top": "#a0d8ff", "gloves": "#e8f8ff", "shorts": "#2050a0", "aura": "#c0f0ff"},
+    "ai": {"aggression": 0.5, "reaction": 0.24, "guard": 0.55, "dodge": 0.2, "combo": 0.5, "power_rate": 0.55, "range": 55},
+    "powers": [
+      {"id": "shard", "kind": "projectile", "elem": "ice", "name": "GLACIER SPEAR", "dmg": 10, "cd": 3.0, "speed": 190, "slow": 2.0, "color": "#a0e0ff"},
+      {"id": "lowshard", "kind": "projectile", "elem": "ice", "name": "ICE FLOOR", "dmg": 9, "cd": 4.5, "speed": 150, "h": "low", "slow": 2.0, "color": "#c0f0ff"},
+      {"id": "breath", "kind": "breath", "name": "WINTER BREATH", "dmg": 9, "cd": 6.0, "slow": 3.0, "color": "#e0f8ff"}
+    ]
+  },
+  "semi_tavi": {
+    "name": "Tavi", "title": "Blink", "hp": 210, "power": 1.15, "speed": 1.25, "reward": 400, "rounds": 3, "bg": "arena_league", "music": "boss",
+    "look": {"skin": "#d8a878", "hair": "#ff60a0", "hair_style": "short", "top": "#2a2a2a", "gloves": "#ff60a0", "shorts": "#2a2a2a", "build": "slim", "visor": "#ff60a0"},
+    "ai": {"aggression": 0.6, "reaction": 0.22, "guard": 0.45, "dodge": 0.35, "combo": 0.55, "power_rate": 0.55, "range": 45},
+    "powers": [
+      {"id": "blink", "kind": "blink_combo", "name": "DOUBLE BLINK", "dmg": 11, "cd": 4.5, "color": "#ff60a0"},
+      {"id": "jump", "kind": "teleport", "name": "BLINK", "dmg": 10, "cd": 3.5, "color": "#ff60a0"},
+      {"id": "dart", "kind": "projectile", "elem": "dark", "name": "PINK DART", "dmg": 8, "cd": 3.0, "speed": 220, "color": "#ff60a0"}
+    ]
+  },
+  "semi_brakk": {
+    "name": "Brakk", "title": "The Titan", "hp": 320, "power": 1.4, "speed": 0.8, "reward": 420, "rounds": 3, "bg": "arena_league", "music": "boss", "walk": 0.8,
+    "look": {"skin": "#7a5a4a", "hair": "#3a2a1a", "hair_style": "afro", "gloves": "#8a2a1a", "shorts": "#3a2a1a", "build": "huge", "beard": "#3a2a1a"},
+    "ai": {"aggression": 0.55, "reaction": 0.3, "guard": 0.45, "combo": 0.35, "power_rate": 0.5, "moves": {"hook": 4, "cross": 3, "upper": 3, "body": 2, "jab": 1}},
+    "powers": [
+      {"id": "quake", "kind": "slam", "name": "TITAN FALL", "dmg": 14, "cd": 5.0, "color": "#b08860"},
+      {"id": "armor", "kind": "armor", "name": "TITAN HIDE", "dur": 4.0, "cd": 8.0},
+      {"id": "grab", "kind": "pull", "name": "BIG HANDS", "dmg": 13, "cd": 7.0, "color": "#b08860"}
+    ]
+  },
+  "valen_final": {
+    "name": "Valen Crowe", "title": "The Gravity King", "hp": 310, "power": 1.3, "speed": 1.1, "reward": 800, "rounds": 3, "time": 99, "bg": "stadium", "music": "final",
+    "look": {"skin": "#e8c8b0", "hair": "#e8e8f8", "hair_style": "slick", "gloves": "#1a1a2a", "shorts": "#4a2a7a", "belt": "#ffd25a", "aura": "#9a6aff", "scar": true},
+    "ai": {"aggression": 0.6, "reaction": 0.22, "guard": 0.6, "dodge": 0.3, "combo": 0.55, "power_rate": 0.55, "range": 50},
+    "powers": [
+      {"id": "pull", "kind": "pull", "name": "GRAVITY PULL", "dmg": 14, "cd": 5.0, "color": "#9a6aff"},
+      {"id": "crush", "kind": "crush", "name": "GRAVITY WELL", "dmg": 15, "cd": 4.0, "count": 2, "color": "#9a6aff", "radius": 18},
+      {"id": "orb", "kind": "projectile", "elem": "gravity", "name": "DARK STAR", "dmg": 11, "cd": 3.5, "speed": 150, "color": "#b08aff"},
+      {"id": "boost", "kind": "surge", "name": "BOOSTER OVERDOSE", "at": 0.45, "mult": 1.3, "speed_mult": 1.2, "aura": "#40ff80", "line": "I WON'T LOSE TO A BLANK!"}
+    ]
+  },
+  "nori": {
+    "name": "Nori", "title": "The Next One", "hp": 80, "power": 0.7, "speed": 1.1, "reward": 100, "bg": "sunset_gym", "music": "hope",
+    "look": {"skin": "#b07a50", "hair": "#1a1410", "hair_style": "ponytail", "band": "#e04848", "gloves": "#e04848", "shorts": "#e8e8e8", "build": "kid"},
+    "ai": {"aggression": 0.5, "reaction": 0.4, "guard": 0.4, "dodge": 0.2, "combo": 0.4}
+  }
+}

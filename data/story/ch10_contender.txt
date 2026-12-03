@@ -1,0 +1,143 @@
+// CHAPTER 10 - CONTENDER
+
+@bg black
+@music calm
+@chapter 10 | Contender
+
+@bg street_day
+@show kego left stand right
+@show mina right stand left
+Two weeks later. Mina asked Kego to meet her at the old gym. She wouldn't say why.
+kego: Mina, I don't want to see it. It's just ash.
+mina(happy): Trust me. Just this once. Close your eyes.
+@hide all
+@bg gym
+@music hope
+@show kego center stand
+@show nori farleft victory right
+@show tomo left stand right
+@show tess right stand left
+@show rook_coat farright stand left
+kego: ...
+The Iron Lantern is standing. New beams. New ropes. Old bags patched with tape. The sign has been repainted by hand, a little crooked.
+nori(happy): SURPRISE!
+tess: The whole street came. Tomo carried the beams. Rook did the walls. The kids did the paint.
+tomo(happy): Tomo is good at carrying.
+rook_coat: I did the walls because I don't feel splinters. Don't make it a big deal.
+kego(sad): ...
+@show bram farright stand left
+@hide rook_coat
+bram: The photo burned. So they painted him instead.
+kego: ...It doesn't even look like him.
+bram(happy): No. It looks a little like you.
+@flag gym_rebuilt
+@training bag
+
+@bg office
+@music tension
+@show hadley right stand left
+@show kego left stand right
+hadley: So you'll take the title fight.
+kego: I'll take it.
+hadley(happy): Wonderful. Of course, there's a small formality. Contenders must clear a bracket first. Three fights. This week.
+kego: Three title-level fights in one week. Nobody does that.
+hadley: Then you'd be the first. You love being the first, don't you?
+hadley: Ilse, the Frost Queen. Tavi Blink. And Brakk the Titan. Our three best. All very... motivated.
+kego: All on vitamins?
+hadley: ...
+hadley(happy): Good luck, son.
+
+@bg arena_league
+@music boss
+@title CONTENDER BRACKET - DAY 1
+@show kego left idle right
+@show ilse right idle left
+ilse: I was the champion of the Northern Circuit at fifteen. I have never been touched in the face.
+kego: Never?
+ilse: Never. My face is my brand.
+kego: That sounds like a lot of pressure.
+ilse(angry): ...You will freeze, Blank. Slowly. Elegantly.
+@fight semi_ilse
+@show kego left idle right
+@show ilse right kneel left
+ilse(hurt): You... touched my face.
+kego: Sorry. You were really hard to touch.
+@hide ilse
+
+@bg clinic
+@music sad
+@show kego left stand right
+@show mina right stand left
+mina: Give me the hand.
+@flash #7ad8b0
+mina(sad): Kego. The middle bones are cracked. Not broken. Cracked. Like old ice.
+kego: Can you fix it?
+mina: My Spark tells me what's wrong. It doesn't fix anything. Rest fixes it. Six months of rest.
+kego: I have five days.
+mina(angry): You're not listening! If you break it all the way, it might never work right again. You'll never throw a real punch again.
+kego: ...
+kego: Then I'd better make the punches I have left count.
+mina(sad): I hate you a little right now.
+kego: I know.
+mina: Tape. Ice. And you throw with your left as much as you can. Promise me.
+kego: I promise I'll try.
+
+@bg arena_league
+@music boss
+@title CONTENDER BRACKET - DAY 3
+@show kego left idle right
+@show tavi right idle left
+tavi: Blink blink. I'm here. Now I'm there. You can't hit what isn't there.
+kego: You have to be somewhere when you punch.
+tavi(happy): For about a tenth of a second.
+kego: That's enough.
+@fight semi_tavi
+@show kego left idle right
+@show tavi right kneel left
+tavi(hurt): ...You punched the tenth of a second.
+@hide tavi
+
+@bg rooftop
+@music sad
+@show kego left stand right
+That night there's someone on the clinic roof. Someone with white hair, who is shaking.
+@show valen_suit right sad left
+valen_suit: Relax. I'm not here to fight. My doctor would kill me before you could.
+kego: Valen.
+valen_suit: I read your little stolen files. Hadley showed me. He thinks it will make me angry.
+valen_suit: I was seventeen. They told me it was vitamins. A growth program for "high-potential youth."
+valen_suit(sad): By the time I understood, I couldn't stop. If I miss a dose, my hands shake so hard I can't hold a cup.
+kego: Like my father's did.
+valen_suit: ...Yes. I always wondered why that was. I think I know now. They did more to him than just put him in a ring with me.
+kego: Why are you here?
+valen_suit: To tell you not to come. Hadley has a plan for the Final. He'll give me a dose that could stop a horse. You won't walk out of that ring.
+kego: Then fight me clean.
+valen_suit(sad): Clean. I don't know how to do anything clean anymore. I'm made of green glass, Lantern.
+kego: Then don't take the dose. Fight me as you. Whatever's left.
+valen_suit: ...If I don't take it, I'll be shaking by round two.
+kego: Then we'll both be shaking. My hand is cracked. Seems fair.
+valen_suit: ...
+valen_suit: Your father kept getting up. Every time I hit him. I had nightmares about it for years. I thought he was crazy.
+valen_suit: He wasn't crazy. He was just free.
+@hide valen_suit
+
+@bg arena_league
+@music boss
+@title CONTENDER BRACKET - DAY 5
+@show kego left idle right
+@show brakk right idle left
+@shake 3
+brakk: SMALL MAN.
+kego: Big man.
+brakk: BRAKK WILL BE GENTLE. HADLEY SAID NOT GENTLE. BRAKK DOES NOT LIKE HADLEY.
+kego: Then let's give everyone a good fight. No gentle.
+brakk(happy): GOOD. NO GENTLE.
+@fight semi_brakk
+@show kego left kneel right
+@show brakk right down left
+@shake 5
+@show announcer center stand
+announcer(shout): IT'S DONE! THREE TITANS IN FIVE DAYS! THE LANTERN... IS THE NUMBER ONE CONTENDER!
+announcer: THE GRAND FINAL IS SET! KEGO! VERSUS! VALEN! CROWE!
+@hide all
+@end

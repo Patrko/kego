@@ -1,0 +1,120 @@
+// CHAPTER 4 - OPEN TRIALS
+
+@bg black
+@music calm
+@chapter 4 | Open Trials
+
+@bg gym
+@show kego left idle right
+@show bram right arms_crossed left
+@show mina farleft stand right
+@title SIX WEEKS LATER
+The bank was paid. The roof was fixed. Tomo from the Pit started showing up on Thursdays to hold the heavy bag. He never says much. He always brings oranges.
+bram: Mitts. Today you follow my calls. I say it, you throw it. No thinking.
+kego: I'm good at not thinking.
+bram: I know. It's your one gift.
+@training mitts
+@show kego left idle right
+@show bram right arms_crossed left
+@show mina farleft stand right
+bram: Sit down. I've got something for you.
+@pose bram talk
+bram: These were his. The gold gloves. He wore them for the last real title he won.
+kego(sad): ...Dad's gloves.
+bram: He used to finish fights with a little routine. Jab, jab, jab, jab, then an uppercut from the basement. He called it the Lantern Rush.
+bram: When the crowd yelled, he got faster. When you get hit, you build up fire in here. When it's full enough, you let it out.
+@unlock tech lantern_rush
+kego: I won't let these down.
+bram: They're gloves, kid. They can't be let down. Just don't lose them.
+
+@bg arena_small
+@music tension
+@show agent right stand left
+@show kego left stand right
+@show bram farleft arms_crossed right
+agent: Name?
+kego: Kego. Fighting out of the Iron Lantern gym.
+agent: Spark type?
+kego: None.
+agent: Then you can't-
+bram: Section 4, paragraph 2 of the Arc League Charter. The Open Trials are open to any fighter from a registered League gym. Iron Lantern, registration number 0017. Look it up.
+agent: ...
+agent: Hold on.
+@show reporter center stand left
+reporter: Excuse me. Sun, from the City Ledger. Is it true you're the son of Daro the Lantern?
+kego: Yes.
+reporter: Do you think a Blank can win against Spark fighters?
+kego: I don't know. I think we should find out.
+reporter(happy): That's a very good quote. Thank you.
+@hide reporter
+@show hadley farright stand left
+hadley: Let him in.
+agent: Chairman Hadley! Sir, he has no Spark-
+hadley: He has a story. Stories sell tickets. Let him in.
+hadley(happy): Augustin Hadley. I run the Arc League. I knew your father, young man. Wonderful fighter. Wonderful stubborn man.
+kego: You're the one who put him in the ring with Valen Crowe.
+hadley: I gave him a stage. What happened on it was up to him.
+@show valen_suit right stand left
+@move hadley farright
+valen_suit: Chairman, the cars are waiting.
+valen_suit: ...Huh. You look like him.
+kego: You remember my dad?
+valen_suit: Of course. My first big win. The last Blank champion. He was... adorable. He kept getting up. It was hard to watch.
+kego(angry): He kept getting up because he wasn't a coward.
+valen_suit(happy): Then I hope you inherited that. It makes for good television.
+@hide valen_suit
+@hide hadley
+bram: Breathe.
+kego(angry): I'm breathing.
+bram: Breathe slower. Anger makes you drop your right. We fight in an hour.
+@hide agent
+
+@music fight
+@title OPEN TRIALS - ROUND OF 16
+@show nell right idle left
+nell: Oh. You're the Blank. I watched your Pit fights. My coach says you're a novelty act.
+kego: What do you think?
+nell: I think novelty acts get cold. Very cold.
+bram: She'll freeze you. Frozen means slow. Don't trade when you're blue, slip out and reset.
+@hide bram
+@fight trial_nell
+@show kego left idle right
+@show bram farleft arms_crossed right
+crowd: (scattered applause)
+announcer: Uh. Well! The Blank advances! That's... that's not what my notes said!
+@title OPEN TRIALS - QUARTERFINAL
+@show pip right idle left
+pip(happy): Hi! I'm Pip! I teleport! It's like, three meters max, but it's still pretty cool.
+kego: That's really cool, actually.
+pip(happy): Thanks! Sorry about your face in advance!
+bram: He'll vanish and hit you from behind. When he blinks out, guard and wait for him.
+@hide bram
+@fight trial_pip
+@show kego left idle right
+@show bram farleft arms_crossed right
+@show pip right kneel left
+pip(hurt): Ow. Okay. You're really good. Can I get a picture after?
+kego(happy): Sure.
+@hide pip
+@title OPEN TRIALS - SEMIFINAL
+@show gorr right idle left
+gorr: Metal does not bruise.
+kego: Metal does dent.
+gorr: ...That is technically correct.
+bram: When he goes iron, stop hitting the iron. Move, make him chase you, wait for it to wear off.
+@hide bram
+@fight trial_gorr
+@show kego left idle right
+@show bram farleft arms_crossed right
+@show mina center stand left
+@music calm
+crowd: LAN-TERN! LAN-TERN! LAN-TERN!
+mina(happy): Kego. Listen to them.
+kego: They're saying...
+bram: They're saying your father's name. Nobody's said it in this building for eighteen years.
+announcer: And it's OFFICIAL! The Open Trials Final is set! Tomorrow night! The Blank from the Lantern... versus our own League prospect, the man with stone for skin... ROOK!
+@show rook farright stand left
+rook: Told you it'd be a real stage.
+kego: Yeah. You did.
+rook: Get some sleep, Blank. I'm going to hit you very, very hard.
+@end

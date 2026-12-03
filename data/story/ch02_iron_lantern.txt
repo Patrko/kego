@@ -1,0 +1,134 @@
+// CHAPTER 2 - IRON LANTERN
+
+@bg black
+@music calm
+@chapter 2 | Iron Lantern
+
+@bg gym_night
+@show bram right arms_crossed left
+@show kego left stand right
+It is 5:58 AM. The Iron Lantern. The sign still has Daro's face on it, faded to a ghost.
+bram: You're early.
+kego: You said if I'm late, don't come. You didn't say anything about early.
+bram: Smart mouth. Your father had one too. Grab a broom.
+kego: A broom?
+bram: You want to be a boxer? Boxers sweep. Boxers fix the ropes. Boxers patch the bags. Nobody is coming to save this place, so you save it.
+@bg gym
+@title ONE WEEK LATER
+@show kego left idle right
+@show bram right arms_crossed left
+kego(happy): The ring doesn't smell like a dead dog anymore.
+bram: It smells like a dead dog that took a shower. Progress. Now. The heavy bag.
+bram: Boxing is rhythm. Your feet, your breath, your hands. All on the same clock. The Spark kids don't have a clock. They have a button.
+kego: So I beat them with... music?
+bram: You beat them by being somewhere else when the button gets pressed. Get on the bag.
+@training bag
+@show kego left idle right
+@show bram right arms_crossed left
+bram: Sloppy. But you kept the beat when you got tired. That's the part I can't teach.
+kego: Coach, how do I actually go pro?
+bram: There's one road. The Arc League. Every pro fight in the country runs through them.
+bram: Once a year they hold the Open Trials. Win three fights and the final, and you get a license.
+kego: They rejected my form.
+bram: They rejected your form because you wrote "Jab" as your Spark.
+kego: It's a very good jab.
+bram: It's an okay jab. Listen. The rule book says the Trials are open to any registered fighter. Your father was registered. The Iron Lantern is still a registered League gym.
+kego: So if I fight for the Lantern...
+bram: Then they have to let you in. Legally. They'll hate it. Which is the best part.
+
+@title THE NEXT MORNING
+bram: Rope.
+kego: I've been jumping rope since I was six.
+bram: Then you'll be good at it. Rope is feet. Feet are life. Jump.
+@training rope
+@show kego left idle right
+@show bram right arms_crossed left
+bram: Fine. Now come here. Bend your knees. Lower. Your right hand comes from the floor, not from your shoulder. Up through the hip.
+@pose kego upper
+@sfx hit_big
+kego: Whoa.
+bram: That's an uppercut. Most Spark fighters have never seen one. They duck, they think they're safe. They're not.
+@unlock tech uppercut
+@unlock tech body_blow
+
+@music street
+@show tess center stand left
+tess: Well, well. The Lantern is lit again.
+bram(happy): Tess. You're still alive.
+tess: Out of spite, Bram. Same as you.
+tess: So this is Daro's boy. He looks like him. Same stupid haircut.
+kego: My hair is not stupid.
+tess: I fought your father four times. He beat me three. I'm a Blank, same as you. Retired champ of a sport that doesn't exist anymore.
+tess: Bram says you're fast and dumb. Let's find out which one is louder. Gloves on.
+@move tess right
+@hide bram
+@fight gym_tess bg=gym music=calm
+@show kego left idle right
+@show tess right stand left
+@show bram farright arms_crossed left
+tess(happy): Okay. You're fast. And dumb.
+kego: Thank you?
+tess: You block like a door. You just stand there and take it. Watch me. When the punch is coming, guard at the last second. The very last second.
+tess: Do it right and their arm bounces off you like a ball off a wall. Then you hit back while they're still wondering what happened. That's a parry.
+kego: Guard just before the hit. Then counter.
+tess: Your father called it "turning off their lights."
+@unlock tech counter
+@reward gp 80
+
+@music tension
+@show rook farleft idle right
+rook: So it's true. Daro's kid is playing boxer in the old museum.
+bram(angry): Rook. Get out of my gym.
+rook: Relax, old man. I'm a League prospect now. I just came to see the joke.
+kego: Who's this guy?
+tess: Rook. Grew up three streets over. Stone Skin Spark. League scouts picked him up last year.
+rook: I heard you knocked out Jett's boys. Cute. Jett's boys are trash.
+rook: Here's the thing, Blank. The Trials are in two months. If you show up, someone will hurt you. Badly. On TV.
+rook: Might as well be me. Today. For free.
+kego: You walked into my gym to pick a fight?
+rook: Your gym? It's a dead man's gym.
+kego(angry): Gloves on.
+@hide tess
+@hide bram
+@move rook right
+@fight rook_1 loss_ok bg=gym music=fight
+@show kego left idle right
+@show rook right idle left
+@show bram farright arms_crossed left
+@if won_rook_1 beatrook
+rook: Stay down next time, Blank. It hurts less.
+kego(hurt): ...I'm getting up.
+rook: Then you're stupider than you look.
+@goto afterrook
+@label beatrook
+rook(hurt): ...
+rook: Lucky.
+kego: Want to go again?
+rook(angry): ...Next time it's on a real stage. With real rules.
+@label afterrook
+@hide rook
+bram: He's not wrong about one thing. If you fight in the Trials, they'll try to hurt you on TV.
+kego: Then I'll get hurt on TV. At least people will see.
+
+@music sad
+@show mina farleft stand right
+mina(sad): Bram. This was taped to the front door.
+bram: ...
+kego: What is it?
+bram: The bank. The Lantern owes five thousand in back taxes. Thirty days, or they take the building.
+kego: Five thousand?! We don't have five hundred.
+mina: My mom can lend a little-
+bram: No. Your mother already does half her work for free.
+kego: There has to be some way to make five thousand in a month.
+bram: There is. And I don't like it.
+bram: Under the old rail yard there's a place called the Pit. No rules, no League, no doctors. Cash prizes. Spark fighters go there when they get banned from everywhere else.
+mina(angry): Absolutely not.
+kego: How much?
+bram: A ladder of five fights. Win them all, the purse is five thousand.
+kego: Then I'm going.
+mina: Kego, you could die down there.
+kego: I could die on a delivery bike, too. At least the Pit pays better.
+mina(sad): ...Fine. Then I'm coming. Somebody has to keep you breathing.
+kego(happy): Cutwoman.
+mina: Don't push it.
+@end

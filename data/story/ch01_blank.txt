@@ -1,0 +1,130 @@
+// CHAPTER 1 - BLANK
+
+@bg black
+@music calm
+@chapter 1 | Blank
+@title SEVEN YEARS LATER
+
+@bg street_day
+@show kego left idle right
+Six in the morning. Kego is shadowboxing in front of the Spark Mart where he works the delivery bike.
+kego: Jab. Jab. Cross. Slip. Hook. Breathe.
+kego: Jab. Jab. Cross. Slip. Hook. Don't breathe like an idiot. Breathe.
+@show mina right stand left
+mina(happy): You're talking to yourself again.
+kego(happy): Mina! I'm not talking to myself. I'm talking to my opponent.
+mina: Your opponent is a lamp post.
+kego: And he's undefeated. Tough guy. Never blinks.
+mina(happy): Here. Your coffee. Black, sad, and cheap. Like you.
+kego: You're the best cutwoman in the city.
+mina: I'm a nurse, Kego. I work at my mom's clinic. I am not your cutwoman.
+kego: Yet.
+@pose mina talk
+mina: Did you sign up for the Arc League Open Trials yet?
+kego: ...They sent the form back. Under "Spark Type" I wrote "Jab."
+mina(sad): And?
+kego(sad): And somebody wrote "LOL" on it in red pen. Then they stamped it REJECTED.
+mina: Kego...
+kego: It's fine. There's no rule that says a Blank can't fight. There's just a lot of people who think there should be.
+@show dex farright idle left
+dex(happy): Ayyy, look at this. The delivery Blank is doing his little dance again.
+kego: Morning, Dex.
+dex: You know what's funny? My little brother is nine and he can light a cigarette with his finger. And you're eighteen and you can... what? Carry groceries?
+kego: Heavy groceries.
+dex(happy): Ha! See you around, Blank. Watch out for fire.
+@flash #ff8030
+@sfx fire
+@hide dex
+mina(angry): He set the trash can on fire again.
+kego: He does that every day. I think it's his love language.
+mina: Go to work. Come by the clinic tonight, my mom made too much soup.
+kego(happy): Yes ma'am.
+@hide all
+
+@bg street_night
+@music tension
+@show mina center stand right
+@show lugo right idle left
+@show dex farright idle left
+That night, Kego bikes to the clinic with two bags of groceries. The door is open. The lights are on. Someone is shouting.
+lugo: It's simple, nurse. This street has a fee now. A protection fee.
+mina(angry): Protection from who? You?
+dex(happy): Exactly! See, she gets it.
+lugo: Two hundred a week. Or the windows start melting.
+mina: My mother has been treating your mother's back for eight years, Lugo.
+lugo: And now she can pay for the privilege.
+@show kego farleft stand right
+@move kego left
+kego: Evening. Grocery delivery for the clinic. Also, uh. Get out.
+dex(happy): HA! The Blank is here! Did you bring us milk, Blank?
+kego: I brought eggs. Want one?
+lugo: Dex. Teach him.
+dex: With pleasure.
+mina: Kego, don't, they both have Sparks-
+kego: Mina. Hold the eggs.
+@hide mina
+@fight punk_dex
+@show kego left idle right
+@show lugo right idle left
+@show mina farleft stand right
+lugo: ...You just knocked out a fire Spark. With your hands.
+kego: That's what hands are for.
+lugo(angry): Mine are for this.
+@flash #c8c0b0
+@sfx slam
+lugo: Tough Skin. Go ahead, punch me. See what happens to your knuckles.
+@fight punk_lugo
+@show kego left idle right
+@show mina farleft stand right
+@hide lugo
+mina: You're bleeding.
+kego: It's from his face. Mostly.
+mina: Hold still. Let me...
+@flash #7ad8b0
+mina: Your heart rate is 180. Your left wrist is sprained. You have a bruised rib. You're fine.
+kego: You can feel all that?
+mina(happy): My Spark is called Pulse. It's not exciting. I can feel what's wrong inside people.
+kego: That's the most exciting Spark I've ever heard of.
+mina: Kego, you can't do this. Those two work for Jett.
+
+@bg rain_street
+@music street
+@sfx zap
+@flash #ffe060
+@show jett right idle left
+jett: Somebody hurt my boys.
+kego: Somebody had a reason.
+jett: You're the Blank from the bike. Daro's kid, right? My dad used to say your old man could take a punch better than anybody alive.
+kego: He could.
+jett(happy): Let's see if it's genetic.
+@fight punk_jett
+@bg rain_street
+@show kego left kneel right
+@show jett right down left
+@shake 3
+jett(hurt): ...Okay. Okay. The street is yours, Blank. Nobody touches the clinic.
+@hide jett
+@pose kego idle
+@show bram farright stand left
+bram: You drop your right hand every time you throw the hook.
+kego: ...Who are you?
+bram: You throw your cross like your father. Too wide. Too proud.
+@move bram right
+kego: You knew my dad?
+bram: I was his cutman for nineteen years. Bram. I held the bucket. I held the towel. I held his hand in the hospital.
+kego(sad): I remember you. You came to the funeral. You didn't say anything.
+bram: There wasn't anything worth saying.
+bram: I've been watching you hit that lamp post for two years, kid. You've got his chin. You've got none of his brain.
+kego: Then teach me.
+bram: The Lantern has been closed for six years. The roof leaks. The ring smells like a dead dog.
+kego: Then teach me in a leaky ring that smells like a dead dog.
+bram: ...
+bram: Six AM. If you're late, don't come.
+@hide bram
+@show mina left stand right
+@move kego right
+mina(happy): You just got a coach.
+kego(happy): I just got a coach.
+mina: You also just got a bruised rib. Come inside. Soup first. Then destiny.
+@reward gp 100
+@end

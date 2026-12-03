@@ -1,0 +1,70 @@
+// EPILOGUE - OPEN DOOR
+
+@bg black
+@music sad
+@chapter EPILOGUE | Open Door
+@title FIVE YEARS LATER
+
+@bg cemetery
+@show kego_older left stand right
+Kego still visits on Sundays. Two stones now, side by side.
+DARO. THE LANTERN. HE KEPT GETTING UP.
+BRAM. THE CUTMAN. HE HELD THE BUCKET.
+kego_older: Morning, Dad. Morning, Bram.
+kego_older: Tomorrow's the big night. First official fight of the Open Division. No Sparks. No boosters. Just gloves.
+kego_older: The League has a new board now. Rook is on it. He's terrible at meetings. He keeps saying "this is stupid" until they fix things. It works, though.
+kego_older: Valen's coaching kids in the north. He shakes a little, still. He says it's fine. He says shaking means he's alive.
+kego_older: Hadley got twenty-five years. Sun won a big prize for the story. She framed my old rejection form. The one that said "LOL."
+@pose kego_older sad
+kego_older(sad): Bram, you'd hate the new gym. It has air conditioning. And a coffee machine.
+kego_older(sad): You went quietly, in your chair, watching the kids hit the bags. Mina says your heart just... finished. Like a song.
+kego_older: You'd have called that a good corner to die in.
+@show mina farright stand left
+@move mina right
+mina: I thought you'd be here.
+kego_older: You always know where I am.
+mina(happy): You still have a very loud heartbeat.
+mina: Come on, Coach. Your fighter is waiting. She's been hitting the bag since five. She says she's not nervous. Her heart says otherwise.
+
+@bg sunset_gym
+@music hope
+@hide all
+@show kego_older right stand left
+@show nori left idle right
+@show tomo farleft stand right
+@show tess farright stand left
+The Iron Lantern, full. Forty kids. Most are Blanks. Some aren't. Nobody checks.
+nori: Coach! You're late!
+kego_older: I'm early. You said six.
+nori(happy): Five fifty-eight is basically late.
+kego_older: You sound like Bram.
+nori: Good. Bram was right about everything.
+kego_older: Not everything. He thought pineapple belonged on pizza.
+tess: That's a crime, not a mistake.
+nori: Can we spar? One last time before tomorrow? Please?
+kego_older: Nori, you know I can't throw. My right hand is decoration.
+nori(happy): Then just block! And I'll show you what you taught me. Everything. Please.
+kego_older: ...Alright. Gloves. Show me.
+@hide all
+@fight nori loss_ok player=kego bg=sunset_gym music=hope
+@bg sunset_gym
+@music hope
+@show kego_older right stand left
+@show nori left victory right
+nori(happy): Did you see? Did you see the parry?
+kego_older(happy): I saw it.
+nori: Are you proud? You can say it. It's okay to say it.
+kego_older: I'm proud. Now go home and sleep. Champions sleep.
+nori: I'm not a champion yet.
+kego_older: You will be. Or you won't. Either way, you'll keep getting up. That's what makes you one of us.
+@hide nori
+@pose kego_older arms_crossed
+The kids go home. The bags stop swinging. Kego turns off the lights, one by one, until only the old lantern over the door is left.
+kego_older: I never got the career, Dad.
+kego_older: One night. One belt. I gave it to the museum. It's next to your gloves.
+kego_older: I used to think being a pro boxer was the dream.
+kego_older(happy): But I think the dream was a door. And somebody had to stand there and hold it open.
+@wait 1
+He leaves the lantern on. He always does.
+@title THE END
+@credits

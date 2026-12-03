@@ -1,0 +1,132 @@
+// CHAPTER 8 - BROKEN LANTERN
+
+@bg black
+@music sad
+@chapter 8 | Broken Lantern
+
+@bg street_night
+@show kego left stand right
+@show nori farleft stand right
+Three nights later. Kego walks Nori home after practice, like he does every Tuesday.
+nori(happy): Coach, Coach, did you see my uppercut today? Bram said it was "not completely terrible."
+kego(happy): From Bram that's basically a gold medal.
+nori: When I grow up I'm going to fight in the League. In a Blank league. With real belts.
+kego: There's no Blank league, Nori.
+nori: There will be. You'll make one.
+@flash #ff6020
+@shake 4
+@sfx fire
+@music boss
+nori(sad): Coach... the sky is orange. Over there. Isn't that-
+kego: The gym.
+kego: Nori. Run home. Lock the door. Go.
+@hide nori
+
+@bg burning_gym
+@show kego left stand right
+@show vex right idle left
+The Iron Lantern is burning. The sign with Daro's face is melting at the edges.
+vex: Evening. Gas leak. Old buildings. Very sad.
+kego(angry): Where's Bram?!
+vex: The old man? Inside, I think. He wouldn't leave. Something about a photo.
+vex(happy): Chairman says hello. He says you should have taken the vitamins.
+@fight goon_vex
+@show kego left stand right
+@hide vex
+kego: BRAM!
+@pose kego charge
+@shake 5
+@wait 1
+@show bram center down
+kego(sad): Bram. Bram, come on. Come on, old man. I've got you.
+bram(hurt): ...The photo... Daro's photo...
+kego: I'll get you a new one. Breathe. Just breathe.
+
+@bg rain_street
+@music boss
+@show kego left kneel right
+@show bram farleft down right
+@show rask right idle left
+It starts to rain. The fire trucks are three blocks away. A large man in a black suit blocks the street.
+rask: Leave the old man. Walk away.
+kego: Get out of my way.
+rask: My orders are to make sure you never fight again. Hands. Knees. Your choice.
+@pose kego idle
+kego(angry): I'll make it simple for you.
+@fight goon_rask
+@show kego left kneel right
+@show bram farleft down right
+@show rask right down left
+rask(hurt): ...The Chairman... has more of us...
+kego: Then he can send all of you.
+
+@bg clinic
+@music sad
+@show bram center down
+@show mina right stand left
+@show kego left sad right
+mina: He's breathing. Smoke in his lungs. A broken hip. He's old, Kego. I don't know if...
+kego: Don't. Don't say it.
+mina(sad): He went back in for the photo of your dad. The big one on the wall. He's still holding a corner of the frame.
+kego(sad): ...
+kego: The Lantern's gone. The bags. The ring. Everything Dad built. Everything we fixed.
+mina: You should sleep.
+kego: I can't.
+mina: Try. I'll watch him. I'll feel his heartbeat all night. If it changes, I'll wake you.
+@pose kego kneel
+@hide all
+
+@bg dream
+@music tension
+@show kego left stand right
+@flash #c060ff
+Kego dreams.
+@show shadow right idle left
+shadow: Hi.
+kego: ...You look like me.
+shadow(happy): I AM you. The one who took the Booster. Look at me. Look how strong I am.
+@flash #c060ff
+@sfx fire
+shadow: Nobody burns my gym. Nobody hurts my coach. Nobody calls me Blank.
+shadow: You could be me tomorrow. One little bottle of green glass. Hadley's offer is still open. Just say yes.
+kego: And Kade? His heart was exploding.
+shadow: Kade was weak. We're not weak.
+kego: Dad said no.
+shadow(angry): And Dad died broke and shaking in a little gym nobody visited! Is that what you want?!
+kego(angry): I want to be ME. Even if me isn't enough.
+shadow: Then prove it. If you can beat what you could be... maybe what you are is enough.
+@fight spark_kego
+@bg dream
+@show kego left idle right
+@show shadow right kneel left
+shadow(hurt): ...How. I had everything. Fire. Speed. Teleporting. Everything.
+kego: You had everything except a reason.
+@hide shadow
+@music hope
+@show daro right stand left
+daro: Hey, buddy.
+kego(sad): ...Dad?
+daro(happy): Look at you. You got tall. Your right hand still drops, though.
+kego(sad): Everyone keeps telling me that.
+daro: Listen. When everything is loud, find the quiet. Not outside. In here. You don't need to be faster than them. You just need to see them slower.
+daro: The world wants you to be something else. Being yourself, all the way, all the time... that's the strongest Spark there is.
+kego(sad): I miss you.
+daro(happy): I know. Now wake up. Bram is about to say something rude.
+@unlock tech iron_focus
+@flash #ffffff
+@hide all
+
+@bg clinic
+@music calm
+@show bram center down
+@show mina right stand left
+@show kego left stand right
+bram(hurt): ...Kid. You snore like a garbage truck.
+kego(happy): BRAM!
+mina(happy): His heart steadied an hour ago. He's going to be okay. Slowly.
+bram(hurt): Don't hug me. My hip is in four pieces.
+kego: The gym is gone, Bram.
+bram: The gym is a building. The Lantern is the people inside it. Last I checked, the people are still here.
+@flag gym_burned
+@reward gp 200
+@end

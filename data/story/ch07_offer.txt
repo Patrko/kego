@@ -1,0 +1,101 @@
+// CHAPTER 7 - THE OFFER
+
+@bg black
+@music tension
+@chapter 7 | The Offer
+
+@bg office
+@show hadley right stand left
+@show kego left stand right
+The top floor of the Arc League tower. The carpet is so thick Kego's sneakers sink into it.
+hadley(happy): Kego! Sit, sit. Water? Coffee? I have a coffee machine that cost more than your gym.
+kego: I'm fine standing.
+hadley: Of course. Fighter's instinct. I respect that.
+hadley: Let me be honest with you. The country loves you. My numbers have never been better. And I want to give you everything.
+hadley: A title shot. Against Valen Crowe. Next season. A real contract. Real money. Your gym rebuilt with marble floors.
+kego: ...What's the catch?
+hadley(happy): No catch! Just a small... upgrade.
+@pose hadley talk
+hadley: My scientists have developed something wonderful. We call it a Booster. One injection, and a Blank can wake up a Spark. Temporary at first. Then, with regular doses, permanent.
+hadley: Imagine it. The Lantern, with real power. You'd be unstoppable.
+@choice
+> "What's in it?" | ask
+> "No." | refuse
+@label ask
+@flag asked_booster
+hadley: Proprietary. Very safe. Mostly. The side effects are manageable with a maintenance dose.
+kego: A maintenance dose. Forever.
+hadley: Everyone needs something forever, Kego. Coffee. Love. Medicine.
+kego: My dad was offered this. Wasn't he?
+hadley: ...Your father was a very stubborn man.
+@goto refused
+@label refuse
+hadley: You haven't even heard the numbers.
+kego: I don't need to.
+@label refused
+kego: I don't want a Spark. I don't want to be something else. I want to box.
+hadley(angry): Boxing is dead, son. You're a funny little ghost walking around in its body. When the novelty wears off, you'll have nothing.
+kego: Then I'll have nothing. But it'll be mine.
+hadley: ...
+hadley(happy): Your father said almost exactly that. Look where it got him.
+kego(angry): What did you say?
+hadley: Next week you fight a young man named Kade. Another rookie. Very hungry. Good luck.
+@hide all
+
+@bg gym_night
+@music sad
+@show kego left sad right
+@show bram right stand left
+kego: Did my dad ever get offered a Booster?
+bram: ...
+kego: Bram.
+bram(sad): Two weeks before the Valen fight. A man in a suit came to the gym. Offered him a "vitamin program." Daro threw him out the door. Literally. Through the door. We paid for the door.
+bram: Then suddenly the exhibition became a real fight. Against a seventeen-year-old kid who hit like a truck.
+kego: Valen.
+bram: I always thought Valen was just a monster. Now I'm not so sure who the monster was.
+kego: In the stands... I remember Valen's hands. They glowed green. For a second. Before the purple.
+bram: You were seven.
+kego: I know what I saw.
+
+@bg arena_league
+@music boss
+@show kego left idle right
+@show kade right idle left
+@shake 2
+kade: Hey. Hey. You're Kego. I'm a big fan. Big fan. Huge.
+kego: ...Are you okay? Your eyes are...
+kade(happy): Green? Yeah. Yeah. They gave me vitamins. New program. I was a Blank, like you, you know? Like you! And now look. LOOK.
+@flash #40ff80
+@sfx power
+kade: I can feel EVERYTHING. My heart is going so fast. It's great. It's so great.
+kego: Kade, I think you need a doctor.
+kade(shout): I NEED TO WIN! They said if I beat you, I get the full dose! THE FULL DOSE!
+@show bram farleft arms_crossed right
+bram: Kego. Something's wrong with him. When he's hurt he'll explode. Survive it.
+@hide bram
+@fight kade_boosted
+@bg arena_league
+@music sad
+@show kego left stand right
+@show kade right down left
+@shake 3
+kade(hurt): ...Can't... my chest...
+kego: MEDIC! Somebody get a medic!
+@show mina center stand left
+mina: Move. Let me...
+@flash #7ad8b0
+mina(sad): His heart is beating 240 times a minute. It's like a machine with no brakes. Something is burning him from the inside.
+kade(hurt): They said... vitamins. Green glass... little green glass bottles...
+kade: Don't... don't take it...
+@hide kade
+mina: The ambulance has him. He'll live. Maybe. I don't know.
+kego(angry): They're doing this to kids. Blank kids. They're feeding them poison and putting them in front of cameras.
+mina: Kego. You can't prove anything.
+kego: Then I'll find proof.
+@show reporter farright stand left
+reporter: I saw everything. I've been hearing rumors about "green glass" for two years. I could never get a source.
+kego: You have one now.
+reporter: Do you understand who you're going up against?
+kego: The guy with the expensive coffee machine.
+reporter: The man who owns half this city. Be careful, Kego. People who poke Hadley tend to have accidents.
+@end

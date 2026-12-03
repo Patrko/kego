@@ -1,0 +1,112 @@
+// CHAPTER 9 - GREEN GLASS
+
+@bg black
+@music tension
+@chapter 9 | Green Glass
+
+@bg clinic
+@show kego left stand right
+@show mina farleft stand right
+@show rook_coat right stand left
+@show reporter farright stand left
+The clinic's back room has become a war room. Coffee cups. A city map. Rook takes up half the space.
+reporter: Here's what I have. Hospital records for nineteen young fighters. All Blanks or weak Sparks. All signed with the League. All had heart failure before the age of twenty-five.
+mina(sad): Nineteen.
+reporter: And nothing connects them to Hadley. No paper. No bottles. No witnesses who'll talk.
+rook_coat: There's a lab.
+kego: What?
+rook_coat: League prospects get "check-ups" every month. In a building by the river called Arc Medical. They take blood. They give you "vitamins."
+rook_coat: I never took mine. I don't feel needles. I just pretended. I've been dumping the bottles in the sink for a year.
+mina: Rook, why didn't you say anything?
+rook_coat: Who would believe a numb kid from the east side over the Chairman?
+reporter: If we got their records... the real ones... I could publish.
+kego: Then we go get them.
+rook_coat: There's security. Spark security. Real ones. Not Pit fighters. Not punks.
+kego: Then I'll have to be better than real ones.
+@choice
+> "Rook, you're coming with me." | together
+> "Rook, stay out of it. You have brothers to feed." | alone
+@label together
+rook_coat: Obviously. I've been waiting a year to punch somebody there.
+@flag rook_joined
+@goto plan
+@label alone
+rook_coat: Shut up. I'm coming. My brothers are going to grow up in this city too.
+@flag rook_joined
+@label plan
+mina: I'll be outside with the van. If anyone gets hurt, I'll feel it.
+reporter: I'll get you a map of the building. Floor B-3. That's where the money goes.
+
+@bg lab
+@music tension
+@show kego left idle right
+@show rook_coat farleft stand right
+Arc Medical, sublevel 3. Rows of glass tanks hum with green light. Hundreds of tiny bottles.
+rook_coat: That's it. Green glass.
+@show lab_guard right idle left
+lab_guard: Unauthorized personnel. Lie down on the floor.
+kego: Can I lie down on the floor after?
+lab_guard: After what?
+@fight lab_guard
+@show kego left idle right
+@show rook_coat farleft stand right
+rook_coat: The files are in the office at the end. Go. I'll hold the door.
+@hide rook_coat
+@show lab_twins right idle left
+lab_twins: You're the Lantern. We had a bet that you'd come.
+lab_twins(happy): Our brother bet against. He's going to be so annoyed.
+@fight lab_twins rounds=3
+@show kego left stand right
+@music sad
+@show rook_coat farleft stand right
+Kego finds the office. A computer. A drawer of folders. One of them has a name he knows.
+kego: SUBJECT D. DARO. "Offered B-1 program. Refused. Recommend: removal from sport. Assign opponent V. Crowe, B-1 dose doubled for event."
+kego(sad): ...They doubled Valen's dose. To make sure he'd break my dad.
+rook_coat: There's another one. SUBJECT V. CROWE. Age 17 at first dose.
+rook_coat: "Dependency: total. Organ damage: progressing. Estimated active career: 3 to 4 years remaining. Recommend: continue."
+kego: Valen's dying.
+rook_coat: They're all dying. They just die on schedule.
+@music boss
+@flash #ffe040
+@sfx zap
+@shake 4
+@show volt right idle left
+volt: Put the folder down, Blank.
+volt: I'm Volt. I clean up the Chairman's messes. You're a mess.
+rook_coat(angry): Kego, take the drive and run. I'll-
+volt: You'll stay right there, Stone Boy. Or I put eight hundred volts through your little brothers' apartment building.
+kego: ...
+kego: Rook. Hold the drive.
+volt(happy): Oh good. I wanted to do this the fun way.
+@fight volt rounds=3
+@bg lab
+@music hope
+@show kego left kneel right
+@show volt right down left
+@show rook_coat farleft stand right
+volt(hurt): ...The Chairman... will just... make more...
+kego: Not after tonight.
+@hide volt
+rook_coat: We have to go. Sirens.
+
+@bg rooftop
+@music calm
+@show kego left stand right
+@show reporter right stand left
+@show mina farright stand left
+@show rook_coat farleft stand right
+reporter: This is it. Everything. Payments. Dosages. Nineteen names. Your father's file.
+kego: Publish it.
+reporter: If I publish it tomorrow, Hadley's lawyers will bury it by lunch. His TV channels will call it fake. People will believe the TV.
+mina: So what do we do?
+reporter: We make them watch. Hadley just announced the Grand Final. Valen Crowe defends his title in the Arc Stadium. Two hundred thousand people. Every screen in the country.
+reporter: He offered the challenger slot to... you.
+kego: He wants me to lose on live TV.
+reporter: He wants you broken on live TV. But if you get in that ring, and the whole country is watching, I can put these files on the stadium screens.
+rook_coat: That's insane.
+kego: It's the only stage big enough.
+mina(sad): Kego... your hand.
+kego: It's one more fight.
+mina: You keep saying that.
+kego: This time I mean it.
+@end

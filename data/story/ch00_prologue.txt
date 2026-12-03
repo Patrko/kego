@@ -1,0 +1,84 @@
+// PROLOGUE - THE LANTERN
+// Format guide: data/story/README.md
+
+@bg black
+@music sad
+@chapter PROLOGUE | The Lantern
+Thirty years ago the sky turned white for one second. People called it the Flare.
+After the Flare, nine out of ten children woke up at thirteen with a Spark. Fire in their hands. Ice in their breath. Stone under their skin.
+The tenth child woke up with nothing. The world gave them a name for that, too. Blank.
+Sports changed. Then fighting changed. The Arc League took over every ring in the country, and the crowds wanted lightning, not footwork.
+Boxing died slowly. Then quickly.
+Except for one man.
+
+@bg old_arena
+@music street
+@show announcer center stand
+announcer(shout): LADIES AND GENTLEMEN! Before tonight's title fight, a little warm-up for the old-timers!
+announcer: In the blue corner, Tom, a sparring partner with absolutely no idea what he signed up for!
+announcer(happy): And in the gold corner... the last Blank to ever hold a belt... DARO! THE! LANTERN!
+crowd: (polite clapping, a few laughs, one kid screaming very loudly)
+@hide announcer
+@show daro left idle right
+@show bram_young farleft arms_crossed right
+@show kego_kid right stand left
+kego_kid(happy): DAD! DAAAD! HIT HIM IN THE FACE!
+daro(happy): Kego. Buddy. We talked about this. We don't yell "hit him in the face."
+kego_kid: ...Hit him in the body?
+daro(happy): Better.
+bram_young: Daro, focus. This is a warm-up, not a nap. The champ's people are watching from the box.
+daro: Let them watch, Bram. Watch how it's done.
+bram_young: Hands up. Move your feet. Use the jab. You know the rest.
+@hide kego_kid
+@fight sparring_tom player=daro tutorial bg=old_arena music=street
+@show daro left idle right
+@show bram_young farleft arms_crossed right
+@show kego_kid right stand left
+bram_young: Not bad for an old man.
+daro: I'm thirty-four.
+bram_young: In Blank years that's ninety.
+kego_kid(happy): Dad! When I'm thirteen I'm gonna get a fire Spark and you can punch with fire!
+daro: Kego... you don't need a Spark to be strong.
+kego_kid: But what if I want one?
+daro(happy): Then I'll love you with one. And without one.
+
+@music tension
+@show valen_young center idle left
+@title THE CHAMPION ARRIVES
+valen_young(happy): Daro, isn't it? They told me a museum piece would be warming up the ring.
+daro: Valen Crowe. Seventeen years old, undefeated. Congratulations.
+valen_young: The Chairman thinks it's funny. The last Blank champion versus the first Gravity Spark. A little history lesson for the cameras.
+bram_young(angry): The deal was an exhibition. Three rounds. Light contact.
+valen_young: The deal changed. The Chairman likes stories with an ending.
+@hide kego_kid
+daro: Bram. Take Kego to his seat.
+bram_young: Daro...
+daro: Take him. And Bram? Whatever happens - he doesn't see me quit.
+@hide bram_young
+@flash #9a6aff
+@shake 5
+valen_young: Don't take it personally. Gravity always wins.
+@fight valen_young player=daro scripted loss_time=45 bg=old_arena music=boss
+
+@bg old_arena
+@music sad
+@show daro center down
+@shake 3
+The crowd went quiet. Then it went loud.
+Valen's hands glowed a sick shade of green for a second before the purple swallowed it. Nobody noticed. Nobody but a seven-year-old in the cheap seats.
+@hide all
+@bg black
+Daro never fought again. His hands started to shake that winter, and they never stopped.
+He opened a small gym on the east side and named it after himself. The Iron Lantern.
+He taught anyone who walked in. Mostly nobody walked in.
+When Kego was twelve, his father died in his sleep. The doctors said his heart was tired.
+A year later, Kego turned thirteen.
+@flash #ffffff
+@wait 1
+Nothing happened.
+@show kego_kid center sad
+kego_kid(sad): ...
+kego_kid: Okay.
+@pose kego_kid idle
+kego_kid: Then I'll do it the way Dad did.
+@end

@@ -1,0 +1,113 @@
+// CHAPTER 6 - ROOKIE SEASON
+
+@bg black
+@music calm
+@chapter 6 | Rookie Season
+
+@bg gym
+@show kego left idle right
+@show bram right arms_crossed left
+@show rook farright stand left
+bram: Why is he here.
+rook: The League told me to "observe the competition."
+bram: And?
+rook: And I'm observing. Also your heavy bag is better than ours.
+kego(happy): He's here because he likes us.
+rook: I'm here because your coach gives honest advice and mine just yells "use your Spark."
+bram: ...Fine. Hold the mitts for him. If you drop them I'll make you sweep.
+@show nori farleft stand right
+There is a small girl pressing her face against the gym window. She has been there for an hour.
+kego: Hey. Hey, kid. You can come in, you know.
+nori: ...Are you the Blank fighter?
+kego: That's me. Kego.
+nori: I'm Nori. I'm ten. I'm a Blank too. The kids at school say Blanks can't do anything.
+kego: The kids at school are idiots. Want to hit the bag?
+nori(happy): ...Can I?
+bram: Gloves are in the box. They're too big for you. Hit anyway.
+@hide nori
+
+@bg arena_league
+@music fight
+@title ARC LEAGUE D-CIRCUIT - WEEK 1
+@show announcer center stand
+announcer(shout): Welcome to the D-circuit, where today's nobodies become tomorrow's somebodies! I'm Maxx Volume and my ears hurt already!
+announcer: Tonight, the rookie everybody is talking about! The Blank from the Lantern! Against the Storm Spark himself... THUNDERCLAP ODA!
+@hide announcer
+@show kego left idle right
+@show oda right idle left
+oda(happy): I watched your Trials, boy. Wonderful! I love a good story. Sadly, stories have endings.
+kego: You're the third guy to tell me that this month.
+oda: Then the universe is trying to tell you something! Thunder doesn't miss!
+@fight league_oda
+@show kego left idle right
+@show oda right kneel left
+oda(hurt): Thunder... missed a lot.
+kego(happy): You were really good though.
+oda(happy): Ha! Polite AND annoying. You'll go far.
+@hide oda
+
+@bg gym
+@music calm
+@show kego left stand right
+@show reporter right stand left
+reporter: Sun, City Ledger. Again. Do you have a minute?
+kego: For you? Two.
+reporter: There's a rumor the League wanted to cancel your fights. Too many letters from parents. Their kids want to box now instead of "Spark train."
+kego: Is that a bad thing?
+reporter: For a League that sells Spark training camps? Very bad. For a lot of Blank kids? I think it might be the first good news they've ever had.
+reporter: Is boxing coming back, Kego?
+kego: ...I don't know. I know it never really left. It was just waiting for someone to open the door.
+reporter(happy): Can I print that?
+kego: Print whatever you want. Just spell Lantern right.
+@hide reporter
+@training mitts
+
+@bg arena_league
+@music tension
+@title ARC LEAGUE D-CIRCUIT - WEEK 3
+@show kego left idle right
+@show mirage right idle left
+mirage: Which one of me will you hit, Lantern? The real one? Or the one you want to be real?
+kego: Is that a riddle?
+mirage(happy): It's a threat dressed up as a riddle.
+@fight league_mirage
+@show kego left idle right
+@show mirage right kneel left
+mirage(hurt): ...You never once looked at the copies.
+kego: My coach says if you watch the hands you get fooled. Watch the hips. Mirrors don't breathe.
+@hide mirage
+
+@bg gym
+@music calm
+@show kego left stand right
+@show bram right arms_crossed left
+@show nori farleft idle right
+@title WEEK 5
+There are eleven kids in the Iron Lantern now. Nine of them are Blanks. Two of them have Sparks and came anyway because "boxing looks cool."
+nori(happy): Coach Kego! I did a hundred jabs today!
+kego(happy): A hundred? Show me ten good ones. Ten good ones beat a hundred lazy ones.
+bram: You sound like me. It's horrible.
+kego: Coach. Did my dad have kids in here? Back then?
+bram: Not many. People were scared. A Blank gym was like a sign saying "please beat us up."
+bram(sad): He used to say if he could just win a few more, people would stop being scared.
+kego: I'll win a few more.
+bram: That's what scares me.
+
+@bg arena_league
+@music fight
+@title ARC LEAGUE D-CIRCUIT - WEEK 7
+@show kego left idle right
+@show sato right idle left
+sato: I am the Wall. I do not move. I do not fall. I heal what you break.
+kego: Then I'll break it faster.
+sato(happy): Many have said this. I have a very large collection of people who said this.
+bram: He'll turtle up and heal. Don't let him rest. Body blows, then cut off his escape.
+@fight league_sato
+@show kego left victory right
+@show sato right kneel left
+sato(hurt): ...I will need a new collection.
+@show announcer center stand
+announcer(shout): THREE FOR THREE! THE LANTERN IS UNDEFEATED ON THE D-CIRCUIT!
+announcer: And folks, I'm being told in my ear that the Chairman himself would like a word with our rookie. Ooooh!
+@hide all
+@end

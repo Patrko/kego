@@ -1,0 +1,98 @@
+// CHAPTER 5 - STONE AND BONE
+
+@bg black
+@music calm
+@chapter 5 | Stone and Bone
+
+@bg rooftop
+@show kego left sad right
+The night before the Final. Kego can't sleep. He goes up to the roof of the clinic, where the city looks like a jar of fireflies.
+@show mina right stand left
+mina: I knew you'd be up here.
+kego: You always know where I am.
+mina(happy): You have a very loud heartbeat. Give me your right hand.
+@flash #7ad8b0
+mina(sad): ...
+kego: What?
+mina: There are old fractures here. Little ones. Healed badly, a long time ago. And new ones on top of them.
+kego: I punched a lot of lamp posts.
+mina: Kego, I'm serious. Bones remember. If you keep hitting things this hard, one day the hand won't heal.
+kego: One day.
+mina: You're not even scared.
+kego: I'm scared all the time, Mina. I'm just more scared of not doing it.
+@show rook farright stand left
+rook: Am I interrupting something?
+mina: Yes.
+kego: No.
+mina(angry): ...I'll be downstairs.
+@hide mina
+@move rook right
+kego: How'd you find me?
+rook: Everybody on this street knows you come up here. You're not exactly a ninja.
+rook: I wanted to say something. Before tomorrow. Since tomorrow you'll probably be unconscious.
+kego(happy): Very thoughtful.
+rook: My Spark. Stone Skin. You know what it actually does? It doesn't just make me hard. It makes me numb. I don't feel cold. I don't feel cuts. I barely feel anything.
+rook: When I was fourteen I broke my arm and didn't notice for two days.
+kego: ...That sounds awful.
+rook: It's useful. The League pays a lot for useful. I have three little brothers and a mom who works nights. The League is how they eat.
+rook: So tomorrow, don't take it personal. I'm not fighting you. I'm fighting rent.
+kego: I'm fighting rent too. Different building.
+rook: ...Yeah.
+rook: You know what's weird? When you hit me in the gym that day? I felt it. First thing I've felt in a year.
+kego: Is that a compliment?
+rook: It's a warning. I want to feel it again. So don't hold back.
+@hide rook
+
+@bg arena_small
+@music boss
+@show announcer center stand
+announcer(shout): LADIES AND GENTLEMEN! THE ARC LEAGUE OPEN TRIALS... GRAND! FINAL!
+announcer: In the red corner, from the Iron Lantern, the man with no Spark and no fear... KEGO!
+announcer: In the grey corner, the immovable object, the Avalanche... ROOK!
+@hide announcer
+@show kego left idle right
+@show rook right idle left
+@show bram farleft arms_crossed right
+bram: He's going to armor up and charge you. When he's stone, you can't hurt him. When he's flesh, you can. Learn the rhythm.
+bram: And Kego. Have fun. That's an order.
+@hide bram
+rook: Ready?
+kego(happy): Since I was seven.
+@fight rook_2 rounds=3
+@bg arena_small
+@music hope
+@show kego left victory right
+@show rook right kneel left
+@shake 4
+crowd: LAN-TERN! LAN-TERN! LAN-TERN!
+rook(hurt): ...Ow.
+kego: You felt that one?
+rook(happy): Every single punch. It was the best fight of my life and I lost it.
+@pose rook stand
+@pose kego idle
+rook: Here. Shake.
+kego: Good fight, Rook.
+rook: Next time I win.
+kego: Next time I'll be even better.
+rook(happy): Then I'll be even better than that.
+@show announcer center stand
+announcer(shout): FOR THE FIRST TIME IN EIGHTEEN YEARS... A BLANK HAS EARNED AN ARC LEAGUE LICENSE!
+@hide announcer
+@show bram farleft stand right
+@show mina farright stand left
+mina(happy): You did it! You actually did it!
+bram: ...
+kego: Coach?
+bram(sad): Don't look at me. I've got something in my eye. It's sweat. It's old man sweat.
+
+@bg office
+@music tension
+@hide all
+@show hadley left stand right
+@show agent right stand left
+agent: Sir, the ratings for the Trials Final were the highest in League history.
+hadley: I saw.
+agent: The public loves him. Kids are writing LANTERN on their hands with markers. Should we... sign him properly?
+hadley(happy): Oh, absolutely. Put him on the D-circuit. Give him real fights. Let them love him.
+hadley: People love an underdog, Mr. Pell. Right up until the moment they don't.
+@end

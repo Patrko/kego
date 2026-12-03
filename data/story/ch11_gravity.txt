@@ -1,0 +1,102 @@
+// CHAPTER 11 - GRAVITY
+
+@bg black
+@music tension
+@chapter 11 | Gravity
+
+@bg gym_night
+@show kego left stand right
+@show bram right stand left
+The night before the Final. Bram can stand now, with a cane. He insisted on coming to the gym.
+bram: Sit. I need to tell you something I should have told you years ago.
+bram: The last night your father was alive, he called me. Two in the morning. He couldn't sleep. His hands were bad.
+bram: He said, "Bram, if the kid ever fights, tell him the cross comes from the floor."
+kego: ...The floor?
+bram: Your feet push the floor. The floor pushes your hips. Your hips push your shoulder. Your shoulder pushes your hand. A punch isn't your arm, Kego. It's the whole world, borrowed for one second.
+bram: He only threw it right maybe three times in his life. He called it the Father's Cross. He was saving it for you.
+@pose bram point
+bram: Throw it once. Only when it's real. Only when it matters.
+@unlock tech fathers_cross
+kego: Bram... thank you. For everything. For holding the bucket.
+bram(sad): Shut up. You'll make me cry and I'll fall over. I have a cane now. It's very undignified.
+
+@bg stadium
+@music final
+@show announcer center stand
+announcer(shout): LADIES AND GENTLEMEN! TWO HUNDRED THOUSAND IN THE STADIUM! FORTY MILLION AT HOME!
+announcer: THIS! IS! THE ARC LEAGUE! GRAND! FINAL!
+announcer: In the red corner... a fighter without a Spark... a son of the Iron Lantern... the people's champion... KEGO!
+crowd: LAN-TERN! LAN-TERN! LAN-TERN!
+announcer: And in the purple corner... undefeated in eighteen years... the Gravity King... VALEN! CROWE!
+@hide announcer
+@show kego left idle right
+@show bram farleft stand right
+@show mina left stand right
+@move mina farleft
+@show valen right idle left
+@shake 2
+valen: ...
+kego: Did you take it?
+valen(sad): I tried not to. Hadley's people held me down in the locker room. I'm sorry.
+valen: When it hits, I won't be me. Don't hold back. Please. Don't let it win.
+kego: I won't.
+@show rook_coat farright stand left
+rook_coat: Sun is in the control booth. When you're ready, she's ready.
+mina: Kego. Your hand. Promise me, left first.
+kego(happy): Left first. Right only when it matters.
+bram: Gloves.
+@pose bram talk
+bram: Your father's gloves. Gold. Go make some noise.
+@hide bram
+@hide mina
+@hide rook_coat
+@title FINAL - 3 ROUNDS
+@fight valen_final rounds=3
+@bg stadium
+@music sad
+@show valen right down left
+@show kego left kneel right
+@shake 6
+@flash #ffffff
+@wait 1
+The stadium is silent. Two hundred thousand people, holding their breath.
+Valen Crowe is on the canvas. He is not getting up.
+Kego is on one knee. His right hand is hanging wrong. He can't see out of his left eye.
+@show announcer center stand
+announcer(shout): ...SEVEN! EIGHT! NINE! TEN!
+announcer: IT'S OVER! IT'S OVER! FOR THE FIRST TIME IN THIRTY YEARS... A BLANK IS THE CHAMPION OF THE WORLD!
+@hide announcer
+@sfx crowd
+@music hope
+@flash #40ff80
+Then the giant screens above the ring change.
+Not to replays. To documents. Bottles. Dosages. Nineteen names. A file labeled SUBJECT D. DARO.
+And a recording: Chairman Hadley's voice. "Double the dose. I want the Blank broken. Live."
+crowd: ...
+crowd: ...HADLEY! HADLEY! HADLEY!
+The crowd isn't cheering anymore. They're turning toward the VIP box. Hadley is already gone. The police find him four hours later, at the airport, holding a ticket to nowhere.
+@show valen right kneel left
+valen(hurt): ...Lantern.
+kego(hurt): Hey. You okay?
+valen(hurt): My heart is doing something very strange. I think it's... slowing down. For the first time in eighteen years.
+valen(sad): Thank you. For not holding back.
+kego: Thank you for not winning.
+valen(happy): ...Ha. Ow. Don't make me laugh. Something is broken in there.
+@hide valen
+@show mina left stand right
+@show bram farleft stand right
+mina(sad): Let me see.
+@flash #7ad8b0
+mina(sad): ...
+kego: It's bad, isn't it.
+mina(sad): The hand is shattered. Seven pieces. And your eye... the retina is torn.
+mina: You'll keep the eye. You'll use the hand for coffee cups and holding things. But you can't take another punch to the head. Ever. And you can't throw one.
+kego: ...So that's it. One title fight. One night.
+bram: ...
+kego(sad): I always thought when this moment came I'd be so sad.
+kego(happy): I'm not. I mean, I am. But... did you hear them, Bram? They were saying his name.
+bram(sad): I heard them, kid.
+bram: Your father would have been... He'd have yelled "hit him in the face" from the cheap seats.
+kego(happy): We don't yell that. We say "hit him in the body."
+bram(sad): ...Yeah. We do.
+@end

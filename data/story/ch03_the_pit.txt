@@ -1,0 +1,132 @@
+// CHAPTER 3 - THE PIT
+
+@bg black
+@music tension
+@chapter 3 | The Pit
+
+@bg pit
+@show kego left stand right
+@show mina farleft stand right
+@show bram center arms_crossed right
+The Pit. An old freight tunnel under the rail yard, a chain-link cage, three hundred screaming people, and a smell nobody could name.
+mina: There's blood on the floor. Old blood. New blood. I can feel it in the air.
+bram: Stay behind me. Don't make eye contact with anyone who's on fire.
+@show hex right idle left
+hex: Well. Look what crawled down my stairs.
+hex: Bram the Bucket. I thought you died with your fighter.
+bram: Mother Hex. I thought you'd be in prison.
+hex(happy): Prisons have walls, dear. Walls have doors. Doors have people who like money.
+hex: And this must be the Blank. The little lantern boy. You know what my crowd does to Blanks?
+kego: Cheers for them?
+hex(happy): Bets against them. Very heavily. You'll make me rich tonight.
+hex: Five fights. Win them all, you get the purse. Lose one, you get nothing, and you crawl home. Nobody here calls a doctor.
+mina: I'm a doctor.
+hex: You're a nurse with a party trick. I can feel Sparks too, sweetheart. Go sit down.
+@hide hex
+@title FIGHT 1 OF 5
+
+@show needle right idle left
+needle(happy): Oh he's so SLOW. Look at him. He's like a statue. A statue of a guy.
+kego: She's fast.
+bram: Fast fighters run in straight lines. When she glows, she's coming. Slip, then punish.
+@fight pit_needle
+@show kego left idle right
+@show bram center arms_crossed right
+@show mina farleft stand right
+mina: Your hands are swelling. Here.
+@flash #7ad8b0
+mina: Better?
+kego(happy): Much. Your Spark is underrated.
+mina: Everybody's Spark is underrated except the ones that blow things up.
+@title FIGHT 2 OF 5
+
+@show blaze right idle left
+blaze: Daro's kid. My uncle bet on your dad once. Lost his house.
+kego: Sorry about your uncle.
+blaze(angry): Don't be sorry. Be on fire.
+bram: Fireballs travel high. Duck them. When they roll on the floor, guard low or slip through.
+@fight pit_blaze
+@show kego left idle right
+@show bram center arms_crossed right
+@show mina farleft stand right
+crowd: BLANK! BLANK! BLANK!
+kego: ...Are they cheering?
+bram: Some are. The ones who bet on you at fifty to one.
+@title FIGHT 3 OF 5
+
+@show tomo right idle left
+tomo: ...
+kego: He's very large.
+bram: Big men are slow to start. When he jumps, don't stand where he lands.
+tomo: ...Tomo is sorry. Tomo needs money for his mother's leg.
+kego: ...Kego is also sorry. Kego needs money for a building.
+@fight pit_tomo
+@show kego left idle right
+@show bram center arms_crossed right
+@show mina farleft stand right
+@show tomo right sad left
+tomo: Good punches. Tomo is okay. Tomo will find other money.
+kego: Hey. Tomo. When this is over, come to the Iron Lantern. Bram can teach you how to make your size actually work.
+tomo(happy): ...Tomo will think about it.
+@hide tomo
+bram: You noticed you hit him in the body and he slowed down?
+kego: His whole tank emptied.
+bram: Big men breathe with their bellies. Down and cross. Body blow. It eats stamina.
+@title FIGHT 4 OF 5
+
+@show moth right idle left
+moth: You are one. I am many. This seems unfair.
+kego: To who?
+moth(happy): To you, darling.
+bram: The copies are fake but the hits are real. Don't swing at mirrors. Guard, wait, then hit the one that's breathing.
+@fight pit_moth
+@show kego left idle right
+@show bram center arms_crossed right
+@show mina farleft stand right
+@music boss
+@show hex right idle left
+hex: Four for four. My crowd is starting to love you, lantern boy. I hate that.
+hex: Here's a better offer. Lose the last fight. Take a dive in round two. I'll pay you six thousand. More than the purse.
+mina(angry): You're joking.
+hex: I never joke about money. Half my crowd has bet on the Blank. If he loses, I win big. Everybody is happy.
+bram: Kego. It's your call. Six thousand saves the Lantern too.
+@choice
+> "Take the money? Sure. Then I'll knock you out anyway." | trick
+> "My father never took a dive. Neither will I." | honor
+> "...How about you fight me clean, and we see who's happy." | clean
+@label trick
+hex(happy): Ha! A liar. I like liars. Fine, no deal. Let's see if you're as good with your hands as your mouth.
+@flag pit_trick
+@goto hexfight
+@label honor
+hex: Your father. Yes. The great Daro who never took a dive. Do you know where honor got him? A box in the ground.
+kego(angry): At least he picked the box himself.
+@flag pit_honor
+@goto hexfight
+@label clean
+hex: Clean? Darling, nothing down here is clean. But fine. You want my Spark? Come and get it.
+@flag pit_clean
+@label hexfight
+@hide bram
+@hide mina
+@title FINAL FIGHT
+@fight pit_hex rounds=3
+@show kego left idle right
+@show hex right kneel left
+@show bram farleft arms_crossed right
+@show mina center stand right
+@music calm
+hex(hurt): ...Five for five. In my Pit. Against a Blank.
+hex: Pay him.
+kego: That's it? No tricks?
+hex: The crowd saw it. If I cheat you now, they burn this place down. And I like this place.
+hex: Listen, lantern boy. You were good tonight. Good enough that someone important will hear about it.
+hex: That is not a compliment. People at the League don't like stories they didn't write.
+@hide hex
+@reward gp 300
+mina(happy): We did it. Five thousand. The Lantern is safe.
+bram: You did it. I just held the bucket.
+kego(happy): You held the bucket really well, coach.
+bram: ...
+bram: Your father would have liked tonight. Not the part where you got punched forty times. The other part.
+@end
