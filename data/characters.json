@@ -43,5 +43,7 @@
   "brakk": {"name": "Brakk", "color": "#c09070", "look_of": "semi_brakk"},
   "nori": {"name": "Nori", "color": "#ff9a8a", "look_of": "nori"},
   "crowd": {"name": "Crowd", "color": "#a0a0a0"},
+  "flick": {"name": "Flick", "color": "#ff9030", "look_of": "cinder_flick"},
+  "soot": {"name": "Soot", "color": "#ff6020", "look_of": "cinder_soot"},
   "tom": {"name": "Tom", "color": "#80a0e0", "look_of": "sparring_tom"}
 }

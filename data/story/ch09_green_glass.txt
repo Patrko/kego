@@ -2,7 +2,7 @@
 
 @bg black
 @music tension
-@chapter 9 | Green Glass
+@chapter 10 | Green Glass
 
 @bg clinic
 @show kego left stand right

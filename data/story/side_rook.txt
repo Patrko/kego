@@ -1,0 +1,43 @@
+// SIDE STORY - ROOK: THREE BROTHERS
+
+@bg black
+@music calm
+@chapter SIDE STORY | Three Brothers
+
+@bg street_day
+@show rook_coat right stand left
+@show kego left stand right
+rook_coat: I need a favor. Don't laugh.
+kego: I haven't laughed yet.
+rook_coat: My brothers want to box. Ten, eleven and thirteen. I can't teach them.
+kego: You're a League fighter.
+rook_coat: I don't feel pain. I don't know when a punch is too hard. Last month I tapped Jun on the shoulder and he cried for an hour.
+rook_coat(sad): I can't tell when I'm hurting someone. So I don't touch them. They think I don't like them.
+kego: ...Okay. Bring them on Saturday.
+@hide all
+@music montage
+@letterbox on
+@bg gym
+@show kego left stand right
+@show rook_coat right mitts left
+@anim rook_coat mitts
+@anim kego combo
+@title SATURDAY
+Three small boys sit on the ring apron. Kego shows them a jab on Rook's mitts.
+kego: See? Soft hands. Fast hands. You don't need to hit hard. You need to hit first.
+@stopanim
+@letterbox off
+@music street
+rook_coat: They're watching you like you're a superhero.
+kego: Then show them you're one too. Spar with me. Light. You watch my face. If I wince, you ease off.
+rook_coat: And if I don't see it?
+kego: Then I'll tell you. That's what partners do.
+@move rook_coat right
+@fight rook_2 bg=gym music=street loss_ok
+@show kego left idle right
+@show rook_coat right stand left
+rook_coat: You winced twice.
+kego(happy): You eased off twice.
+rook_coat(happy): ...Jun just asked if I can hold the mitts next week.
+@reward gp 100
+@end

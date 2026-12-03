@@ -33,6 +33,10 @@ const SONGS := {
 		"lead": "E5 - - - C5 - - - | A4 - - - - - . . | G4 - C5 - E5 - - - | G#4 - - - - - . . | A4 - C5 - E5 - A5 - | F5 - - - D5 - - - | E5 - D5 - B4 - G#4 - | A4 - - - - - - .", "lead_vol": 0.12},
 	"final": {"bpm": 144, "chords": ["Am", "F", "G", "Em", "F", "G", "Am", "E"], "drums": "k.hsk.hsk.hskkss",
 		"lead": "A5 - E5 - C5 - E5 - | F5 - - - A5 - - - | G5 - D5 - B4 - D5 - | E5 - - - G5 - - - | F5 . E5 . D5 . C5 . | D5 . E5 . F5 . G5 . | A5 - - - C6 - B5 - | G#5 - - - E5 - - -", "lead_vol": 0.14},
+	"montage": {"bpm": 132, "chords": ["C", "G", "Am", "F", "C", "G", "F", "G"], "drums": "k.hsk.hsk.hsk.ss",
+		"lead": "C5 . E5 . G5 - E5 . | D5 - - . B4 . G4 . | A4 . C5 . E5 - A5 . | F5 - - - E5 - D5 - | C5 . E5 . G5 - C6 . | B5 - - . G5 . D5 . | A5 - G5 - F5 - E5 - | D5 - - - G5 - B5 -", "lead_vol": 0.13},
+	"ashes": {"bpm": 84, "chords": ["Em", "C", "G", "D", "Em", "C", "Am", "B"], "drums": "k.......k...s...",
+		"lead": "B4 - - - G4 - - - | E4 - - - - - . . | D5 - - - B4 - G4 - | A4 - - - - - . . | B4 - - - E5 - - - | G5 - - - E5 - C5 - | A4 - C5 - E5 - D5 - | D#5 - - - - - . .", "lead_vol": 0.11},
 	"hope": {"bpm": 100, "chords": ["F", "G", "Em", "Am", "F", "G", "C", "C"], "drums": "k...s...k.k.s...",
 		"lead": "A4 - C5 - F5 - - - | G5 - F5 - E5 - D5 - | E5 - - - B4 - - - | C5 - - - - - . . | A4 - C5 - F5 - A5 - | G5 - - - F5 - E5 - | E5 - - - D5 - C5 - | C5 - - - - - - .", "lead_vol": 0.12},
 }
@@ -46,6 +50,9 @@ func _ready() -> void:
 	_music = AudioStreamPlayer.new()
 	add_child(_music)
 	_build_sfx()
+	if OS.has_feature("web"):
+		# web build has no threads: songs render on demand instead
+		return
 	_thread = Thread.new()
 	_thread.start(_render_all_songs)
 
@@ -192,6 +199,8 @@ func music(song: String) -> void:
 	if song == "" or song == "none":
 		_music.stop()
 		return
+	if not _songs.has(song) and _thread == null and SONGS.has(song):
+		_songs[song] = _to_wav(_render_song(SONGS[song]), true)
 	if not _songs.has(song):
 		_pending_song = song
 		return

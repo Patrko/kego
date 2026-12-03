@@ -3,6 +3,7 @@
 *.import
 export/
 builds/
+graphify-out/
 *.tmp
 .DS_Store
 Thumbs.db

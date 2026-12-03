@@ -13,6 +13,54 @@ kego: You said if I'm late, don't come. You didn't say anything about early.
 bram: Smart mouth. Your father had one too. Grab a broom.
 kego: A broom?
 bram: You want to be a boxer? Boxers sweep. Boxers fix the ropes. Boxers patch the bags. Nobody is coming to save this place, so you save it.
+
+// --- montage: the first week ---
+@music montage
+@letterbox on
+@hide all
+@bg gym_night
+@show kego center stand right
+@anim kego sweep
+@title DAY 1
+Dust. Forty years of it. Kego sweeps until the broom loses half its hair.
+@hide kego
+@bg dawn_road
+@scroll 70
+@show kego center run1 right
+@anim kego run
+@title DAY 2. 5 AM
+Bram drives the delivery van beside him with the window down.
+bram: Faster! The milk truck is passing you!
+@scroll 0
+@hide kego
+@bg gym
+@show kego left stand right
+@show bram right stand left
+@anim kego pushup
+@title DAY 4
+bram: Thirty more.
+kego(hurt): You said ten more. Twenty more ago.
+bram: Then I lied. Thirty more.
+@hide all
+@show kego center stand right
+@anim kego lift
+@title DAY 5
+Kego takes the barbell. His arms shake on every rep. He doesn't drop it.
+@hide kego
+@show kego left stand right
+@show bram right mitts left
+@anim kego combo
+@anim bram mitts
+@sfx hit
+@title DAY 7
+bram: Again. Jab, cross, hook. Again. Breathe out when you punch.
+@sfx hit
+kego: Jab, cross, hook.
+@sfx hit_big
+bram(happy): ...Not bad.
+@stopanim
+@letterbox off
+@music calm
 @bg gym
 @title ONE WEEK LATER
 @show kego left idle right

@@ -83,6 +83,14 @@ bram: The copies are fake but the hits are real. Don't swing at mirrors. Guard, 
 @show kego left idle right
 @show bram center arms_crossed right
 @show mina farleft stand right
+bram: The Moth ducked your jab all night. Everybody down here ducks. They grew up on Spark fights. They think punches only come straight.
+bram: So come from above. Step in and throw the right hand over the top. It lands on a ducking head like a hammer.
+@pose kego overhand
+@sfx hit_big
+kego: Like that?
+bram: Like that. Your father called it the Roof.
+@unlock tech overhand
+@pose kego idle
 @music boss
 @show hex right idle left
 hex: Four for four. My crowd is starting to love you, lantern boy. I hate that.

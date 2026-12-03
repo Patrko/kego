@@ -6,11 +6,16 @@ A 2D pixel art boxing game with a full story, made in Godot 4.
 
 Thirty years ago the Flare gave nine out of ten people a superpower, called a Spark. Kego got nothing. He's a "Blank." All he wants is to be a pro boxer like his father, Daro "The Lantern", in a world where every ring belongs to the super-powered Arc League.
 
+Game by **Patrko**.
+
 ## Play
 
-1. Install [Godot 4.7](https://godotengine.org/download) (standard version, not .NET).
-2. Open Godot, click **Import**, and pick `project.godot` in this folder.
-3. Press **F5** (Run).
+- **Windows:** download `Kego.exe` from the [latest release](https://github.com/Patrko/kego/releases/latest) and run it.
+- **Android:** download `Kego.apk` from the release and install it (allow "install unknown apps").
+- **Browser:** play at [patrko.github.io/kego](https://patrko.github.io/kego/).
+- **From source:** install [Godot 4.7](https://godotengine.org/download) (standard, not .NET), import `project.godot`, press **F5**.
+
+The game has English and Arabic (Settings > Language).
 
 ## Controls
 
@@ -23,22 +28,30 @@ Thirty years ago the Flare gave nine out of ten people a superpower, called a Sp
 | Jab / Cross / Hook | J / K / L | X / Y / B |
 | Uppercut | Up + L | Up + B |
 | Body blow | Down + K | Down + Y |
+| Overhand | Up + K | Up + Y |
+| Liver shot | Down + L | Down + B |
 | Slip dash (dodge) | Space | A |
 | Special (Lantern Rush / Father's Cross) | I | RB |
 | Iron Focus | O | LB |
 | Pause | Esc | Start |
 | Skip dialogue | Hold Tab | RB |
-| Fullscreen | F11 | |
+| Fullscreen | F11 or Alt+Enter | |
+
+On phones and tablets, touch buttons show up in fights (stick on the left, punches on the right).
 
 **Parry:** guard just before a punch lands. Your next punch does 1.8x damage.
 
+**Combos:** chain punches in the right order for bonus damage. The Combo Book in the gym lists every route. Spamming one punch loses damage, and the CPU starts blocking it.
+
 ## What's in the game
 
-- **Story mode:** a prologue, 11 chapters and an epilogue. About 770 lines of dialogue, 31 story fights and story choices. The ending is bittersweet: good, but not happy.
-- **Fighting:** rounds, stamina, guard/parry/duck/slip, combos, specials, knockdowns. Enemies use Sparks: fire, ice, lightning, teleport, gravity, clones, stone skin, healing, booster surges.
-- **Gym (between chapters):** 3 training minigames (heavy bag rhythm, jump rope, mitt drills), 5 upgradeable stats, a sparring board with 29 rematches.
-- **Versus mode:** any fighter you've beaten in the story becomes playable, powers included.
+- **Story mode:** a prologue, 12 chapters and an epilogue, with story choices and training montages. The ending is bittersweet: good, but not happy.
+- **Side stories:** 6 short stories about Tess, Tomo, Rook, Mina, Nori and Bram. They unlock as the story goes on.
+- **Fighting:** rounds, stamina, guard/parry/duck/slip, combo routes, specials, knockdowns. Enemies use Sparks: fire, ice, lightning, teleport, gravity, clones, stone skin, healing, booster surges.
+- **Gym (between chapters):** 3 training minigames (heavy bag rhythm, jump rope, mitt drills), 5 upgradeable stats, a sparring board with 31 rematches.
+- **BOT FIGHT:** Versus (you vs a bot), Watch (bot vs bot), Survival (how many in a row?) and Training. Fighters you beat in the story join the roster.
 - **Difficulty:** Easy / Normal / Hard, and an optional Assist retry after a loss.
+- **Languages:** English and Arabic.
 - Everything (art, music, sound effects) is generated in code. There are no image or audio files.
 
 **How long it takes:** the main story is about 3.5 to 4 hours on Normal, including retries and training. Doing everything (all sparring wins, maxing stats, Versus) takes 5 hours or more.
@@ -80,6 +93,26 @@ Godot.exe --path . -- --shots <folder>
 ```
 
 This saves screenshots of the main screens.
+
+### Building
+
+```
+Godot_console.exe --headless --path . --export-release "Windows Desktop" builds/windows/Kego.exe
+Godot_console.exe --headless --path . --export-release "Web" builds/web/index.html
+Godot_console.exe --headless --path . --export-debug "Android" builds/android/Kego.apk
+```
+
+Android needs the Android SDK path set in Godot's Editor Settings.
+
+### Arabic
+
+UI strings live in `data/lang/ar.json`. Story translations live in `data/story/ar/`, one file per English story file, with the same lines in the same order. The self-test checks that the order and speakers match.
+
+## Credits
+
+- Game by **Patrko**
+- Built with [Godot](https://godotengine.org/), with coding help from Claude
+- Arabic font: Noto Sans Arabic (SIL Open Font License, `fonts/OFL.txt`)
 
 ## Project layout
 

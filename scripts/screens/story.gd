@@ -27,17 +27,55 @@ var flash_col := Color.WHITE
 var shake := 0.0
 var skip_t := 0.0
 var tick_snd := 0
+var letterbox := 0.0
+var letterbox_on := false
+var scroll_speed := 0.0
+var side := false
+
+## Montage animations: actor cycles through poses, with an optional prop.
+const ANIMS := {
+	"bag": {"poses": ["jab", "idle", "cross", "idle"], "rate": 6.0, "prop": "bag"},
+	"shadow": {"poses": ["jab", "cross", "hook", "idle2", "upper", "idle", "body", "idle2"], "rate": 5.0},
+	"rope": {"poses": ["rope1", "rope2"], "rate": 8.0, "prop": "rope"},
+	"run": {"poses": ["run1", "run2"], "rate": 8.0},
+	"pushup": {"poses": ["pushup", "pushup2"], "rate": 2.2},
+	"mitts": {"poses": ["mitts", "mitts2"], "rate": 3.0},
+	"sweep": {"poses": ["sweep", "sweep2"], "rate": 3.0, "prop": "broom"},
+	"lift": {"poses": ["lift", "lift2"], "rate": 3.0, "prop": "barbell"},
+	"carry": {"poses": ["carry"], "rate": 1.0, "prop": "beam"},
+	"cheer": {"poses": ["cheer", "cheer2"], "rate": 4.0},
+	"wrap": {"poses": ["wrap"], "rate": 1.0, "prop": "tape"},
+	"paint": {"poses": ["mitts", "mitts2"], "rate": 2.0, "prop": "paint"},
+	"slip": {"poses": ["duck", "idle", "dashback", "idle2"], "rate": 4.0},
+	"guard": {"poses": ["block", "block", "idle"], "rate": 3.0},
+	"combo": {"poses": ["jab", "cross", "hook", "upper", "idle", "idle2"], "rate": 7.0},
+	"cane": {"poses": ["cane"], "rate": 1.0, "prop": "cane"},
+	"think": {"poses": ["think"], "rate": 1.0},
+}
 
 func _ready() -> void:
+	Art.bg_scroll = 0.0
+	side = params.get("side", false) or Game.save.get("story", {}).get("side", false)
 	chapter = int(Game.save["chapter"])
 	var st: Dictionary = Game.save.get("story", {})
+	if params.has("side_file"):
+		side = true
+		file = params["side_file"]
+		cmds = Data.story_tr(file)
+		idx = 0
+		Game.save["story"] = {}
+		_run()
+		return
 	if params.get("resume", false) and not st.is_empty():
 		file = st["file"]
 		chapter = int(st.get("chapter", chapter))
-		cmds = Data.story(file)
+		cmds = Data.story_tr(file)
 		idx = int(st["idx"])
 		bg = st.get("bg", "black")
 		music = st.get("music", "")
+		letterbox_on = st.get("letterbox", false)
+		letterbox = 1.0 if letterbox_on else 0.0
+		scroll_speed = float(st.get("scroll", 0.0))
 		for a in st.get("actors", []):
 			actors[a["id"]] = a.duplicate()
 		if params.has("fight_result"):
@@ -56,7 +94,7 @@ func _ready() -> void:
 			Game.goto("ending")
 			return
 		file = Data.chapters[chapter]["file"]
-		cmds = Data.story(file)
+		cmds = Data.story_tr(file)
 		idx = 0
 		Game.save["story"] = {}
 		Game.save_game()
@@ -66,7 +104,8 @@ func _checkpoint() -> void:
 	var list := []
 	for id in actors:
 		list.append(actors[id].duplicate())
-	Game.save["story"] = {"file": file, "chapter": chapter, "idx": idx, "bg": bg, "music": music, "actors": list}
+	Game.save["story"] = {"file": file, "chapter": chapter, "idx": idx, "bg": bg, "music": music, "actors": list,
+		"letterbox": letterbox_on, "scroll": scroll_speed, "side": side}
 	Game.save_game()
 
 func _run() -> void:
@@ -132,6 +171,30 @@ func _exec(c: Dictionary) -> bool:
 		"move":
 			if actors.has(a[0]):
 				actors[a[0]]["tx"] = _pos(a[1])
+				if a.size() > 2:
+					actors[a[0]]["speed"] = float(a[2])
+		"letterbox":
+			letterbox_on = a.size() == 0 or a[0] != "off"
+		"anim":
+			if actors.has(a[0]):
+				if a.size() > 1 and ANIMS.has(a[1]):
+					actors[a[0]]["anim"] = a[1]
+				else:
+					actors[a[0]].erase("anim")
+		"stopanim":
+			if a.size() > 0 and actors.has(a[0]):
+				actors[a[0]].erase("anim")
+			else:
+				for id in actors:
+					actors[id].erase("anim")
+		"prop":
+			if actors.has(a[0]):
+				if a.size() > 1 and a[1] != "none":
+					actors[a[0]]["prop"] = a[1]
+				else:
+					actors[a[0]].erase("prop")
+		"scroll":
+			scroll_speed = float(a[0]) if a.size() > 0 else 0.0
 		"chapter":
 			var parts: PackedStringArray = c["rest"].split("|")
 			card = {"num": parts[0].strip_edges(), "title": parts[1].strip_edges() if parts.size() > 1 else "", "t": 0.0}
@@ -238,6 +301,15 @@ func _chapter_end() -> void:
 	if waiting == "away":
 		return
 	waiting = "away"
+	Art.bg_scroll = 0.0
+	if side:
+		if not file in Game.save["side_done"]:
+			Game.save["side_done"].append(file)
+			Game.add_gp(60)
+		Game.save["story"] = {}
+		Game.save_game()
+		Game.goto("hub", {"chapter_done": "SIDE STORY"})
+		return
 	Game.save["chapter"] = chapter + 1
 	Game.save["story"] = {}
 	Game.save_game()
@@ -261,6 +333,8 @@ func _start_say(c: Dictionary) -> void:
 func tick(delta: float) -> void:
 	shake = maxf(0.0, shake - delta * 10.0)
 	flash_t = maxf(0.0, flash_t - delta)
+	letterbox = move_toward(letterbox, 1.0 if letterbox_on else 0.0, delta * 2.5)
+	Art.bg_scroll += scroll_speed * delta
 	caption_t -= delta
 	for n in notes.duplicate():
 		n["t"] -= delta
@@ -271,14 +345,18 @@ func tick(delta: float) -> void:
 		act["alpha"] = minf(1.0, act["alpha"] + delta * 4.0)
 		if absf(act["x"] - act["tx"]) > 0.5:
 			act["face"] = 1 if act["tx"] > act["x"] else -1
-			act["x"] = move_toward(act["x"], act["tx"], 70.0 * delta)
+			act["x"] = move_toward(act["x"], act["tx"], float(act.get("speed", 70.0)) * delta)
 			act["walking"] = true
 		else:
 			act["walking"] = false
-	if pressed("pause") and waiting in ["say", "choice"]:
+	var mp := get_local_mouse_position()
+	var tap_menu := pressed("tap") and Rect2(0, 0, 70, 13).has_point(mp)
+	if (pressed("pause") or tap_menu) and waiting in ["say", "choice", "wait"]:
 		Game.goto("hub")
 		return
-	var skipping := held("skip")
+	var skip_zone := Rect2(250, 0, 70, 13).has_point(mp)
+	var skipping := held("skip") or (skip_zone and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))
+	var next := pressed("confirm") or (pressed("tap") and waiting != "choice" and not skip_zone)
 	match waiting:
 		"say":
 			var spd: float = [35.0, 60.0, 140.0][clampi(int(Game.settings.get("text_speed", 1)), 0, 2)]
@@ -294,7 +372,7 @@ func tick(delta: float) -> void:
 				if shown >= full and skip_t > 0.08:
 					skip_t = 0.0
 					_advance()
-			elif pressed("confirm"):
+			elif next:
 				if shown < full:
 					shown = full
 				else:
@@ -306,11 +384,11 @@ func tick(delta: float) -> void:
 				_advance()
 		"card":
 			card["t"] += delta
-			if card["t"] > 3.5 or (card["t"] > 0.8 and pressed("confirm")):
+			if card["t"] > 3.5 or (card["t"] > 0.8 and next):
 				card = {}
 				_advance()
 		"popup":
-			if pressed("confirm"):
+			if next:
 				popup = {}
 				_advance()
 		"choice":
@@ -330,8 +408,20 @@ func _draw() -> void:
 	for id in ids:
 		var act: Dictionary = actors[id]
 		var pose: String = act["pose"]
-		if act.get("walking", false):
+		var prop: String = act.get("prop", "")
+		var anim: String = act.get("anim", "")
+		if anim != "":
+			var A: Dictionary = ANIMS[anim]
+			var ps: Array = A["poses"]
+			pose = ps[int(t * float(A["rate"])) % ps.size()]
+			if A.has("prop"):
+				prop = A["prop"]
+			if act.get("walking", false) and anim != "carry":
+				pose = "run1" if fmod(t * 8.0, 2.0) < 1.0 else "run2"
+		elif act.get("walking", false):
 			pose = "walk1" if fmod(t * 6.0, 2.0) < 1.0 else "walk2"
+			if float(act.get("speed", 70.0)) > 110.0:
+				pose = "run1" if fmod(t * 8.0, 2.0) < 1.0 else "run2"
 		elif pose == "stand" and fmod(t * 0.7 + act["x"], 2.0) < 1.0:
 			pose = "stand2"
 		elif pose == "idle" and fmod(t * 2.5, 2.0) < 1.0:
@@ -340,8 +430,20 @@ func _draw() -> void:
 		if waiting == "say" and say.get("who", "") != id and say.get("who", "") != "narrator":
 			dim = Color(0.05, 0.03, 0.1, 0.35)
 		var feet := 160.0 if pose != "down" else 121.0
-		Art.draw_fighter(self, Data.look(id), pose, act["x"] + off.x, feet + off.y, int(act["face"]), t, dim, act["alpha"], 2.0)
+		var ax: float = act["x"] + off.x
+		# soft ground shadow
+		draw_rect(Rect2(ax - 14, feet + off.y - 1, 28, 2), Color(0, 0, 0, 0.22 * act["alpha"]))
+		if prop == "bag" or prop == "rope":
+			Art.draw_prop(self, prop, ax, feet + off.y, int(act["face"]), 2.0, t)
+		Art.draw_fighter(self, Data.look(id), pose, ax, feet + off.y, int(act["face"]), t, dim, act["alpha"], 2.0)
+		if prop != "" and prop != "bag" and prop != "rope":
+			Art.draw_prop(self, prop, ax, feet + off.y, int(act["face"]), 2.0, t)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	Art.vignette(self, 1.0 + letterbox * 0.6)
+	if letterbox > 0.0:
+		var lh := roundf(16.0 * ease(letterbox, -2.0))
+		draw_rect(Rect2(0, 0, 320, lh), Color.BLACK)
+		draw_rect(Rect2(0, 180 - lh, 320, lh), Color.BLACK)
 	if flash_t > 0.0:
 		draw_rect(Rect2(0, 0, 320, 180), Color(flash_col.r, flash_col.g, flash_col.b, flash_t * 1.6))
 	if caption_t > 0.0 and caption != "":
@@ -370,7 +472,13 @@ func _draw() -> void:
 		Art.draw_text_c(self, "PRESS ENTER", 160, 106, Color(1, 1, 1, 0.5 + 0.5 * sin(t * 5.0)))
 	for i in notes.size():
 		Art.draw_text_r(self, notes[i]["txt"], 314, 4 + i * 8, Art.C_GREEN)
-	Art.draw_text(self, "TAB: SKIP  ESC: GYM", 4, 4, Color(1, 1, 1, 0.25), 1, false)
+	if Game.touch_on():
+		Art.panel(self, Rect2(2, 2, 40, 11))
+		Art.draw_text_c(self, "MENU", 22, 4, Color(1, 1, 1, 0.7), 1, false)
+		Art.panel(self, Rect2(258, 2, 60, 11))
+		Art.draw_text_c(self, "HOLD: SKIP", 288, 4, Color(1, 1, 1, 0.7), 1, false)
+	else:
+		Art.draw_text(self, "TAB: SKIP  ESC: GYM", 4, 4, Color(1, 1, 1, 0.25), 1, false)
 
 func _draw_dialog() -> void:
 	var who: String = say.get("who", "narrator")
@@ -396,15 +504,21 @@ func _draw_dialog() -> void:
 		Art.draw_text(self, nm, 55, 113, Data.speaker_color(who))
 	var txt: String = say.get("text", "")
 	var vis := txt.substr(0, int(shown))
+	var rtl := Art.is_arabic(txt)
 	var lines := Art.wrap(txt, tw)
 	var drawn := 0
 	var y := 125
+	var lh := Art.line_h(txt)
 	for l in lines:
 		if drawn >= vis.length():
 			break
 		var part: String = l.substr(0, maxi(0, vis.length() - drawn))
-		Art.draw_text(self, part, tx, y, Color("c8c0e0") if narr else Art.C_WHITE)
+		var col := Color("c8c0e0") if narr else Art.C_WHITE
+		if rtl:
+			Art.draw_text_r(self, part, tx + tw, y, col)
+		else:
+			Art.draw_text(self, part, tx, y, col)
 		drawn += l.length() + 1
-		y += 8
+		y += lh
 	if waiting == "say" and shown >= txt.length():
 		Art.draw_text(self, "v", 308, 168 + int(sin(t * 6.0) * 1.5), Art.C_GOLD)

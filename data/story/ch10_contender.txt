@@ -2,7 +2,7 @@
 
 @bg black
 @music calm
-@chapter 10 | Contender
+@chapter 11 | Contender
 
 @bg street_day
 @show kego left stand right

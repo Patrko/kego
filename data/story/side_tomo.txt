@@ -1,0 +1,43 @@
+// SIDE STORY - TOMO: FOURTH FLOOR
+
+@bg black
+@music calm
+@chapter SIDE STORY | Fourth Floor
+
+@bg stairs
+@show tomo left stand right
+@show kego right stand left
+Tomo's building has no elevator. His mother lives on the fourth floor. Her leg has a steel pin in it.
+tomo: Tomo carries Mother down on Sunday. To see the river. Then Tomo carries Mother up.
+kego: Every Sunday?
+tomo(happy): Every Sunday. Tomo's legs got big. Then Tomo's Spark came. Mass Spark. Tomo thinks the legs came first.
+@hide all
+@music montage
+@letterbox on
+@show tomo center stand right
+@anim tomo carry
+Kego carries the groceries. Tomo carries the rest. Four floors. Twice.
+@stopanim
+@letterbox off
+@music tension
+@show tomo left stand right
+@show kego farleft stand right
+@show blaze right idle left
+blaze: Big Tomo. Mother Hex says you still owe for the doctor. Two hundred.
+tomo(sad): Tomo pays on Friday.
+blaze: Hex says today. Or I light up the stairs. Old wood burns fast.
+kego: You want to light something? Light me up first.
+blaze(happy): The Blank! Hex still talks about you. She hates you so much she's almost proud.
+@hide tomo
+@move kego left
+@fight pit_blaze bg=stairs music=street
+@show kego left idle right
+@show tomo farleft stand right
+@show blaze right down left
+blaze(hurt): ...Fine. Fine! I'll tell Hex he paid.
+tomo: Tomo will pay. On Friday. Tomo always pays.
+@hide blaze
+tomo(happy): Kego stays for dinner. Mother makes soup. Mother says Kego is too thin for a boxer.
+kego(happy): Everybody says that.
+@reward gp 100
+@end

@@ -1,0 +1,168 @@
+// CHAPTER 9 - ASHES (added in v1.1)
+
+@bg black
+@music ashes
+@chapter 9 | Ashes
+
+@bg ashes
+@letterbox on
+@show kego center sad right
+Four days after the fire. The Lantern is black beams and wet ash. The ring ropes hang in the mud like dead snakes.
+Kego digs with his bare hands. He finds a glove buckle, melted into a coin.
+kego(sad): Dad wore these when I was six. He let me put them on. They went up to my shoulders.
+@wait 1
+@letterbox off
+@show mina left stand right
+mina: Bram is asking for you. Every hour. He thinks you ran away.
+kego: I didn't run. I'm right here.
+mina: You haven't trained in four days. You haven't eaten. Nori came to the clinic twice looking for you.
+kego(angry): Train where, Mina? Train for what? Hadley burned it down in one night. One night. Dad built it in ten years.
+mina(sad): ...
+mina: I'm not going to tell you to get up. You know how to do that part.
+@hide mina
+@pose kego sad
+@wait 1
+
+@bg river
+@music street
+@show nori left stand right
+@show flick right idle left
+@show soot farright arms_crossed left
+Sunset on the river road. Nori walks home from school with a jump rope around her neck.
+flick(happy): Look. It's the Lantern's little mascot.
+nori: Move, please. I'm going home.
+flick: "Move, please." Cute. Where's your coach? Still crying in the ashes?
+nori(angry): He's not crying. He's thinking.
+soot: Flick. Take the rope. Blanks don't need toys.
+@pose flick point
+nori(angry): Give it back! That's my coach's rope!
+@shake 3
+@sfx hit
+@pose nori down
+flick(happy): Oops.
+@wait 1
+@show kego offleft stand right
+@move kego left 150
+@move nori farleft
+@pose nori kneel
+kego: Give her the rope.
+flick: Well, well. The Blank came out of his hole.
+soot: You're the one Vex couldn't finish. The Crew gets paid if you never fight again. Paid in bottles. Good bottles.
+kego: The Crew is going to get hit. Hard.
+@pose nori stand
+nori(happy): Coach!
+kego: Stand behind me, Nori. Watch his feet. Tell me what you see.
+@hide soot
+@fight cinder_flick bg=river music=street
+@show kego left idle right
+@show nori farleft stand right
+@show flick right down left
+@show soot farright idle left
+nori(happy): He drops his left hand when he throws fire! I saw it!
+kego: Good eyes.
+soot: Get up, Flick. Go home. You embarrass the Crew.
+@hide flick
+@move soot right
+soot: My turn. Know what a third bottle does, Blank? It makes the fire listen.
+@flash #80ff40
+@sfx power
+@fight cinder_soot rounds=2 bg=river music=boss
+@show kego left kneel right
+@show nori farleft stand right
+@show soot right kneel left
+soot(hurt): ...My hands. Why are my hands shaking.
+kego: How many bottles a day, Soot?
+soot(hurt): Three. Four on fight nights. The Chairman's guys hand them out under the bridge. Free.
+kego: A kid named Kade took them too. His heart blew up in the ring. I was standing right there.
+soot(hurt): ...
+soot: You're lying.
+kego: Count your heartbeat tonight. Then tell me who's lying.
+@hide soot
+@music hope
+@pose kego stand
+nori: You came.
+kego: I heard you yell.
+nori(sad): You were gone four days. I practiced alone. My uppercut got worse. I had nobody to tell me it was "not completely terrible."
+kego(happy): ...Show me tomorrow. Six AM.
+nori(happy): Where? The gym is gone.
+kego: Then we train outside.
+
+// --- montage: training with no gym ---
+@hide all
+@music montage
+@letterbox on
+@bg stairs
+@show tomo left stand right
+@show rook_coat right arms_crossed left
+@show kego center stand right
+@title DAY 1. 6 AM
+tomo: Rook told Tomo. Kego is sad. Tomo does not fix sad. Tomo fixes legs.
+rook_coat: Two hundred stairs. Up and down. Ten times. Don't make that face.
+@hide tomo
+@hide rook_coat
+@anim kego run
+@scroll 40
+Kego runs the old city stairs until the steps blur. Tomo runs behind him, slower, and never stops.
+@scroll 0
+@stopanim
+@hide all
+@bg river
+@show tomo left stand right
+@show kego center stand right
+@anim tomo carry
+@anim kego carry
+@title DAY 3
+Tomo finds two rail beams by the river. One for him. One for Kego.
+tomo(happy): Carry to the bridge. Then back. Tomo carried his mother up four floors for a year. Beams are easy. Beams don't complain.
+@stopanim
+@hide all
+@bg snow_roof
+@show kego left idle right
+@show nori farleft stand right
+@anim kego shadow
+@anim nori shadow
+@title DAY 6
+The first snow. Kego and Nori shadowbox on a roof. Nori copies every punch, half a second late.
+nori: Jab. Cross. Hook. Coach, my hands are freezing.
+kego: Good. Cold hands stay up.
+@stopanim
+@hide all
+@bg river
+@show rook_coat right stand left
+@show kego left idle right
+@title DAY 9
+rook_coat: You hit heads. Everybody hits heads. Heads are hard and they move.
+rook_coat: Here. Under my ribs, on the right side. Hit it.
+kego: Rook, I'm not going to-
+rook_coat: I don't feel pain, idiot. That's my whole Spark. Hit it.
+@pose kego liver
+@sfx hit_big
+@shake 2
+rook_coat: Lower. Tuck the elbow. Turn the hip like you're slamming a door.
+@pose kego liver_wind
+@wait 0.4
+@pose kego liver
+@sfx hit_big
+@shake 4
+rook_coat: There. On anyone else, that shot folds them in half. It drains them dry. Tired men drop from it.
+kego(happy): That's the one Bram never taught me.
+rook_coat: Bram fights fair. I grew up three streets over.
+@unlock tech liver_shot
+@letterbox off
+@music calm
+
+@bg river
+@show kego left stand right
+@show rook_coat right stand left
+@show tomo farright stand left
+kego: Where's everybody else? Tess. Mina. The street. I haven't seen anyone in a week.
+tomo(happy): Busy.
+kego: Busy with what?
+rook_coat: Stuff. Mind your business.
+rook_coat: Kego. Listen. There's something I never told anyone. About the League's "check-ups." About the vitamins.
+kego: Soot said the Chairman's guys hand them out under the bridge.
+rook_coat: That's the street side. I've seen the other side. Meet me at the clinic tonight. Bring that reporter. Sun.
+@flag ashes_done
+@unlock versus cinder_soot
+@reward gp 180
+@end

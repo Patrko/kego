@@ -1,0 +1,38 @@
+// SIDE STORY - MINA: THE NIGHT SHIFT
+
+@bg black
+@music tension
+@chapter SIDE STORY | The Night Shift
+
+@bg clinic
+@show mina right stand left
+@show kego left stand right
+Two AM. The clinic smells like bleach and cold coffee. Mina has been awake for nineteen hours.
+mina: You can go home. I'm fine.
+kego: Your hands are shaking.
+mina: That's not me. That's him.
+@show oda center down
+A League fighter lies on the bed. Oda. Kego fought him in the D-Circuit. His heart is going way too fast.
+mina: I feel every heartbeat in the room. His is going like a drum machine. He took six bottles before a sparring session.
+kego: Six?
+mina(sad): They give them out like candy now. Since the fire. Since you started winning.
+@shake 4
+@sfx zap
+@flash #ffe060
+@pose oda idle
+oda(angry): Where... where's my bag. Where are my bottles?!
+mina: Oda, lie down. Your heart can't-
+oda(angry): GIVE THEM BACK!
+@move mina farright
+kego: Mina, behind me. I'll keep him busy. You tell me when his heart slows down.
+@fight league_oda bg=clinic music=boss
+@show kego left kneel right
+@show oda center down
+@show mina right stand left
+mina: Slower. Slower. ...There. He's under a hundred and sixty. He'll live.
+kego: You felt it the whole fight?
+mina: Every punch. Every beat. Yours too. You were scared.
+kego(happy): I'm always scared. I just punch anyway.
+mina(happy): Go home, Kego. I've got him.
+@reward gp 100
+@end

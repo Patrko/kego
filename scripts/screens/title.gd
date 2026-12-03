@@ -17,10 +17,11 @@ func _ready() -> void:
 	if Game.has_save():
 		items.append({"id": "continue", "label": "CONTINUE"})
 	items.append({"id": "new", "label": "NEW GAME"})
-	items.append({"id": "versus", "label": "VERSUS (FREE FIGHT)"})
+	items.append({"id": "versus", "label": "BOT FIGHT"})
 	items.append({"id": "settings", "label": "SETTINGS"})
 	items.append({"id": "credits", "label": "CREDITS"})
-	items.append({"id": "quit", "label": "QUIT"})
+	if not OS.has_feature("web"):
+		items.append({"id": "quit", "label": "QUIT"})
 	menu = Menu.new(items)
 
 func tick(delta: float) -> void:
@@ -81,14 +82,16 @@ func _draw() -> void:
 	Art.draw_text(self, "KEGO", 20, 18 + bob, Art.C_RED, 7, false)
 	draw_rect(Rect2(20, 57 + bob, 118, 2), Art.C_GOLD)
 	Art.draw_text(self, "NO SPARK. JUST FISTS.", 22, 62 + bob, Art.C_GOLD)
-	Art.panel(self, Rect2(16, 82, 140, menu.items.size() * 10 + 8))
-	menu.draw(self, 20, 87, 132, false, t)
+	Art.draw_text(self, "A GAME BY PATRKO", 22, 71 + bob, Color("ff7a6a"))
+	Art.panel(self, Rect2(16, 84, 140, menu.items.size() * 10 + 8))
+	menu.draw(self, 20, 89, 132, false, t)
+	Art.vignette(self, 1.2)
 	Art.draw_text(self, "V" + Game.VERSION, 4, 172, Color(1, 1, 1, 0.4))
 	if Game.latest_version != "":
 		var repo: String = Data.config.get("github_repo", "")
 		Art.draw_text_r(self, "UPDATE V%s AVAILABLE: GITHUB.COM/%s" % [Game.latest_version, repo.to_upper()], 316, 172, Art.C_GREEN)
-	else:
-		Art.draw_text_r(self, "F11 FULLSCREEN", 316, 172, Color(1, 1, 1, 0.4))
+	elif not OS.has_feature("mobile") and not Game.touch_on():
+		Art.draw_text_r(self, "F11 / ALT+ENTER: FULLSCREEN", 316, 172, Color(1, 1, 1, 0.4))
 	if confirm_new:
 		draw_rect(Rect2(0, 0, 320, 180), Color(0, 0, 0, 0.6))
 		Art.panel(self, Rect2(70, 60, 180, 56), Art.C_RED)

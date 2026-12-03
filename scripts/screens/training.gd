@@ -57,6 +57,9 @@ func _ready() -> void:
 		"mitts":
 			_next_seq()
 
+func touch_mode() -> String:
+	return "fight" if phase == "play" else "none"
+
 func _title() -> String:
 	return {"bag": "HEAVY BAG RHYTHM", "rope": "JUMP ROPE", "mitts": "MITT DRILLS"}.get(kind, "TRAINING")
 
@@ -73,7 +76,7 @@ func tick(delta: float) -> void:
 	phase_t += delta
 	match phase:
 		"intro":
-			if phase_t > 1.2 and pressed("confirm") or phase_t > 4.0:
+			if phase_t > 1.2 and (pressed("confirm") or pressed("tap")) or phase_t > 4.0:
 				phase = "play"
 				phase_t = 0.0
 		"play":
@@ -158,7 +161,7 @@ func _rope(delta: float) -> void:
 		jump_t += delta
 		if jump_t > 0.42:
 			jump_t = -1.0
-	if pressed("p_dash") or pressed("confirm"):
+	if pressed("p_dash") or pressed("confirm") or (pressed("tap") and not Game.touch_on()):
 		if jump_t < 0.0:
 			jump_t = 0.0
 			Sfx.sfx("whoosh", 1.5, 0.4)

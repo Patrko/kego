@@ -269,6 +269,24 @@
       {"id": "boost", "kind": "surge", "name": "BOOSTER OVERDOSE", "at": 0.45, "mult": 1.3, "speed_mult": 1.2, "aura": "#40ff80", "line": "I WON'T LOSE TO A BLANK!"}
     ]
   },
+  "cinder_flick": {
+    "name": "Flick", "title": "Cinder Crew", "hp": 105, "power": 0.85, "speed": 1.1, "reward": 120, "bg": "river", "music": "street",
+    "look": {"skin": "#e0b890", "hair": "#ff7030", "hair_style": "spiky", "top": "#3a2a2a", "gloves": "#2a2a2a", "shorts": "#4a3a3a", "shoes": "#1a1a1a", "build": "slim"},
+    "ai": {"aggression": 0.65, "reaction": 0.4, "guard": 0.25, "dodge": 0.1, "combo": 0.3, "power_rate": 0.45, "moves": {"jab": 4, "cross": 3, "hook": 2, "body": 1}},
+    "powers": [
+      {"id": "flick", "kind": "projectile", "elem": "fire", "name": "MATCH FLICK", "dmg": 6, "cd": 3.5, "speed": 170, "color": "#ff9030"}
+    ]
+  },
+  "cinder_soot": {
+    "name": "Soot", "title": "Cinder Crew Boss", "hp": 165, "power": 1.05, "speed": 1.0, "reward": 240, "rounds": 2, "bg": "river", "music": "boss",
+    "look": {"skin": "#c09070", "hair": "#2a2a2a", "hair_style": "hood", "top": "#2a2226", "band": "#ff5020", "gloves": "#3a1a10", "shorts": "#2a2226", "pants": "#2a2226", "aura": "#ff6020", "eyes": "#ff8030"},
+    "ai": {"aggression": 0.55, "reaction": 0.32, "guard": 0.45, "dodge": 0.15, "combo": 0.45, "power_rate": 0.5, "range": 50, "moves": {"jab": 3, "cross": 3, "hook": 3, "body": 2, "upper": 1, "liver": 1}},
+    "powers": [
+      {"id": "smoke", "kind": "breath", "name": "SMOKE BREATH", "dmg": 7, "cd": 6.0, "slow": 2.0, "color": "#8a8088"},
+      {"id": "cinder", "kind": "projectile", "elem": "fire", "name": "CINDER LINE", "dmg": 9, "cd": 4.5, "speed": 140, "h": "low", "color": "#ff5020"},
+      {"id": "boost", "kind": "surge", "name": "THIRD BOTTLE", "at": 0.35, "mult": 1.2, "speed_mult": 1.15, "aura": "#80ff40", "line": "ONE MORE. JUST ONE MORE."}
+    ]
+  },
   "nori": {
     "name": "Nori", "title": "The Next One", "hp": 80, "power": 0.7, "speed": 1.1, "reward": 100, "bg": "sunset_gym", "music": "hope",
     "look": {"skin": "#b07a50", "hair": "#1a1410", "hair_style": "ponytail", "band": "#e04848", "gloves": "#e04848", "shorts": "#e8e8e8", "build": "kid"},

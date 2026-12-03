@@ -1,0 +1,53 @@
+// SIDE STORY - BRAM: THE PHOTO
+
+@bg black
+@music sad
+@chapter SIDE STORY | The Photo
+
+@bg clinic
+@show bram center cane right
+@show kego right stand left
+bram: You know why I went back in. For the photo.
+kego: You almost died for a picture, Bram.
+bram: I almost died for the day it was taken. Sit. Old men tell stories. It's the rule.
+@hide all
+@flash #ffffff
+@bg gym
+@music calm
+@show bram_young left stand right
+@show daro right stand left
+@title THIRTY YEARS AGO
+bram_young: You're the kid who keeps beating Spark fighters in the parking lot.
+daro(happy): And you're the guy who keeps watching from a car.
+bram_young: I'm a trainer. Was. My last fighter took a deal with the League. Now he's on TV. He doesn't call.
+daro: I don't want TV. I want a gym. A real one. Where anybody can walk in.
+bram_young: Gyms cost money.
+daro(happy): Then help me find some. I'll do the punching. You do the yelling.
+@music montage
+@letterbox on
+@anim daro bag
+@title THE FIRST YEAR
+They fix the roof. They steal ropes from an old circus. Daro trains every morning at five.
+@anim bram_young paint
+Bram paints the sign. LANTERN. The first N comes out crooked.
+@stopanim
+@title OPENING DAY
+@anim daro cheer
+@anim bram_young cheer
+@sfx bell
+Someone takes a photo. Two young men in front of a crooked sign, laughing like idiots.
+@stopanim
+@letterbox off
+@flash #ffffff
+@hide all
+@bg clinic
+@music hope
+@show bram center cane right
+@show kego right stand left
+bram: That's the photo. The only one of the day we opened.
+kego(sad): And it burned.
+bram: It burned. But I remember it. And now you do.
+kego: The crooked N is still on the new sign. Nori painted it crooked on purpose.
+bram(happy): ...That kid is going to be trouble.
+@reward gp 150
+@end

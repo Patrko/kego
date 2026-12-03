@@ -1,0 +1,44 @@
+// SIDE STORY - NORI: FIRST FIGHT
+
+@bg black
+@music hope
+@chapter SIDE STORY | First Fight
+
+@bg gym
+@show nori left stand right
+@show kego right stand left
+@show flick farright stand left
+Saturday at the new Lantern. A boy with orange hair stands in the doorway. He holds a jump rope.
+flick: I brought it back. The rope.
+nori(angry): You threw me in the dirt.
+flick(sad): Soot says the bottles made us mean. He stopped taking them. I stopped too. My fire is tiny now.
+kego: Why are you here, Flick?
+flick: Because she kept her guard up when I pushed her. Nobody taught me that.
+nori: ...Coach. I want to fight him.
+kego: Nori.
+nori(angry): Not a street fight. A real one. Three minutes. Gloves. Rules.
+kego: ...Flick. No fire.
+flick: No fire.
+@hide kego
+@move flick right
+@show kego farright stand left
+kego: Jab first, Nori. Then move. Watch his left hand.
+@unflag won_cinder_flick
+@fight cinder_flick player=nori bg=gym music=hope loss_ok
+@show nori left idle right
+@show flick right stand left
+@show kego farright stand left
+@if won_cinder_flick noriwin
+nori(sad): I lost.
+kego: You lasted three minutes against a Spark. Without one. Do you know who else did that at your age?
+nori: Who?
+kego(happy): Nobody. You're the first.
+@goto noriend
+@label noriwin
+nori(happy): I WON! COACH! I WON!
+kego(happy): I saw. The whole street heard.
+@label noriend
+flick: Can I come back? Next Saturday?
+nori: ...Bring oranges. Tomo always brings oranges.
+@reward gp 100
+@end

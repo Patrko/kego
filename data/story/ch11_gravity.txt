@@ -2,7 +2,7 @@
 
 @bg black
 @music tension
-@chapter 11 | Gravity
+@chapter 12 | Gravity
 
 @bg gym_night
 @show kego left stand right

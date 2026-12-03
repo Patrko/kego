@@ -12,6 +12,7 @@ func _ready() -> void:
 	overlay = load("res://scripts/ui/overlay.gd").new()
 	overlay.z_index = 1000
 	add_child(overlay)
+	add_child(load("res://scripts/ui/touch.gd").new())
 	var args := OS.get_cmdline_user_args()
 	if "--selftest" in args:
 		add_child(load("res://scripts/selftest.gd").new())

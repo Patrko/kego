@@ -1,0 +1,36 @@
+// SIDE STORY - TESS: FOUR FIGHTS
+
+@bg black
+@music calm
+@chapter SIDE STORY | Four Fights
+
+@bg sunset_gym
+@show tess right stand left
+@show kego left stand right
+Tess shows up with a shoebox under her arm. Inside: four ticket stubs, a mouthguard and a belt with the gold worn off.
+tess: Four fights with your father. Want to hear how I lost three of them?
+kego(happy): You said you'd never tell me.
+tess: I'm old. I change my mind now. It's my hobby.
+tess: Fight one. I knocked him down in the first round. He got up laughing. I thought he was crazy. He was counting my breaths.
+tess: Fight two and three, he beat me on points. Boring fights. Beautiful fights.
+kego: And the fourth?
+tess: The fourth was the night the League banned Blanks from title fights. We fought anyway. No belt. No TV. Two hundred people in a parking lot.
+tess(happy): I won that one. He told everyone I won the only fight that mattered.
+@pose tess arms_crossed
+tess: Now. The belt in the box. Win it.
+kego: You want to fight me for a belt with no gold on it?
+tess: I want to see if Daro's boy learned to count breaths. Gloves on.
+@move tess right
+@unflag won_gym_tess
+@fight gym_tess bg=sunset_gym music=street loss_ok
+@show kego left idle right
+@show tess right stand left
+@if won_gym_tess tesswin
+tess(happy): Not today, kid. Your father lost to me too. Once. Come back when you're counting.
+@goto tessend
+@label tesswin
+tess(happy): Ha. He counted. You counted.
+tess: Keep the belt. Hang it where the kids can see it. A belt from a fight nobody filmed.
+@reward gp 120
+@label tessend
+@end

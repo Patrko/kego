@@ -2,8 +2,10 @@ extends Node
 ## Global game state: input map, settings, save/load (with version migration),
 ## player progression, and the online update check.
 
-const VERSION := "1.0.0"
-const SAVE_VERSION := 1
+const VERSION := "1.1.0"
+const SAVE_VERSION := 2
+## Story chapter files added after v1.0 (inserted before this index). Used to move old saves.
+const INSERTED_CHAPTER_AT := 9
 const SAVE_PATH := "user://kego_save.json"
 const SETTINGS_PATH := "user://kego_settings.json"
 
@@ -19,6 +21,8 @@ const TECH_INFO := {
 	"uppercut": ["UPPERCUT", "UP + L. Slow but launches the enemy."],
 	"body_blow": ["BODY BLOW", "DOWN + K. Hits low and drains stamina."],
 	"counter": ["PARRY & COUNTER", "Block right before a hit lands: PARRY. Your next punch does x1.8."],
+	"overhand": ["OVERHAND", "UP + K. A looping right from above. Hits fighters who duck."],
+	"liver_shot": ["LIVER SHOT", "DOWN + L. A hook to the body. Tired fighters crumple."],
 	"lantern_rush": ["LANTERN RUSH", "I with half POWER bar: 5-hit rush."],
 	"iron_focus": ["IRON FOCUS", "O with 35 POWER: the world slows down for your enemy."],
 	"fathers_cross": ["FATHER'S CROSS", "I with full POWER bar: one perfect cross."],
@@ -26,7 +30,8 @@ const TECH_INFO := {
 
 var main = null
 var save := {}
-var settings := {"music": 0.7, "sfx": 0.8, "difficulty": 1, "text_speed": 1, "fullscreen": false}
+var settings := {"music": 0.7, "sfx": 0.8, "difficulty": 1, "text_speed": 1, "fullscreen": false, "lang": "en",
+	"pixel_perfect": false, "touch": "auto", "survival_best": 0, "combos_free": [], "shake": true}
 var latest_version := ""
 var in_game := false
 var _http: HTTPRequest
@@ -81,12 +86,31 @@ func _setup_input() -> void:
 	_add_action("m_right", [KEY_D, KEY_RIGHT], [JOY_BUTTON_DPAD_RIGHT], [[JOY_AXIS_LEFT_X, 1.0]])
 	_add_action("skip", [KEY_TAB, KEY_CTRL], [JOY_BUTTON_RIGHT_SHOULDER])
 	_add_action("fullscreen", [KEY_F11])
+	if InputMap.has_action("tap"):
+		InputMap.erase_action("tap")
+	InputMap.add_action("tap")
+	var mb := InputEventMouseButton.new()
+	mb.button_index = MOUSE_BUTTON_LEFT
+	InputMap.action_add_event("tap", mb)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("fullscreen"):
-		settings["fullscreen"] = not settings["fullscreen"]
-		apply_settings()
-		save_settings()
+	var alt_enter: bool = event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_ENTER, KEY_KP_ENTER] and event.alt_pressed
+	if event.is_action_pressed("fullscreen") or alt_enter:
+		toggle_fullscreen()
+
+func toggle_fullscreen() -> void:
+	settings["fullscreen"] = not settings["fullscreen"]
+	apply_settings()
+	save_settings()
+
+## True when on-screen touch buttons should be shown.
+func touch_on() -> bool:
+	var m: String = settings.get("touch", "auto")
+	if m == "on":
+		return true
+	if m == "off":
+		return false
+	return OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios") or (DisplayServer.is_touchscreen_available() and OS.has_feature("web"))
 
 # ------------------------------------------------------------ settings
 func load_settings() -> void:
@@ -103,14 +127,32 @@ func save_settings() -> void:
 		f.store_string(JSON.stringify(settings, "  "))
 
 func apply_settings() -> void:
-	if DisplayServer.get_name() == "headless":
-		return
-	if settings.get("fullscreen", false):
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	elif DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	Art.set_lang(settings.get("lang", "en"))
 	if is_instance_valid(Sfx):
 		Sfx.refresh_volume()
+	if DisplayServer.get_name() == "headless":
+		return
+	var root := get_tree().root
+	root.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_INTEGER if settings.get("pixel_perfect", false) else Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+	if OS.has_feature("mobile"):
+		return
+	var cur := DisplayServer.window_get_mode()
+	var is_full := cur == DisplayServer.WINDOW_MODE_FULLSCREEN or cur == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+	if settings.get("fullscreen", false):
+		if not is_full:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	elif is_full:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		if not OS.has_feature("web"):
+			call_deferred("_restore_window")
+
+## Back to a normal centered 1280x720 window after leaving fullscreen.
+func _restore_window() -> void:
+	var scr := DisplayServer.window_get_current_screen()
+	var ss := DisplayServer.screen_get_usable_rect(scr)
+	var size := Vector2i(mini(1280, ss.size.x - 40), mini(720, ss.size.y - 60))
+	DisplayServer.window_set_size(size)
+	DisplayServer.window_set_position(ss.position + (ss.size - size) / 2)
 
 func difficulty_name() -> String:
 	return ["EASY", "NORMAL", "HARD"][clampi(int(settings.get("difficulty", 1)), 0, 2)]
@@ -130,7 +172,7 @@ func new_save_data() -> Dictionary:
 		"techniques": ["guard", "dash", "duck"],
 		"flags": {}, "defeated": [], "spar_wins": {}, "versus": ["kego"],
 		"losses": {}, "training_best": {}, "fights_won": 0, "fights_lost": 0,
-		"playtime": 0.0, "completed": false,
+		"playtime": 0.0, "completed": false, "combos": [], "side_done": [],
 	}
 
 func has_save() -> bool:
@@ -160,7 +202,18 @@ func migrate(d: Dictionary) -> Dictionary:
 	for k in fresh["stats"]:
 		if not d["stats"].has(k):
 			d["stats"][k] = 0
-	# future: if int(d.save_version) < 2: ... convert fields here
+	if int(d.get("save_version", 1)) < 2:
+		# v1.1 added the chapter "Ashes" before Green Glass: move later saves one step.
+		if int(d["chapter"]) >= INSERTED_CHAPTER_AT:
+			d["chapter"] = int(d["chapter"]) + 1
+		var st: Dictionary = d.get("story", {})
+		if not st.is_empty() and int(st.get("chapter", 0)) >= INSERTED_CHAPTER_AT:
+			st["chapter"] = int(st["chapter"]) + 1
+		# new techniques for players who are already past the chapters that teach them
+		if int(d["chapter"]) > 3 and not "overhand" in d["techniques"]:
+			d["techniques"].append("overhand")
+		if int(d["chapter"]) > INSERTED_CHAPTER_AT and not "liver_shot" in d["techniques"]:
+			d["techniques"].append("liver_shot")
 	d["save_version"] = SAVE_VERSION
 	d["game_version"] = VERSION
 	return d
@@ -189,6 +242,19 @@ func unlock_tech(t: String) -> bool:
 		return false
 	save["techniques"].append(t)
 	return true
+
+## Combo book. Returns true the first time a combo is landed.
+func learn_combo(nm: String) -> bool:
+	var list: Array = save["combos"] if in_game else settings["combos_free"]
+	if nm in list:
+		return false
+	list.append(nm)
+	if not in_game:
+		save_settings()
+	return true
+
+func knows_combo(nm: String) -> bool:
+	return nm in (save.get("combos", []) if in_game else settings.get("combos_free", []))
 
 func add_gp(n: int) -> void:
 	save["gp"] = int(save["gp"]) + n

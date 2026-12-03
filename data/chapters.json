@@ -9,10 +9,19 @@
     {"file": "ch06_rookie.txt", "title": "Rookie Season"},
     {"file": "ch07_offer.txt", "title": "The Offer"},
     {"file": "ch08_broken.txt", "title": "Broken Lantern"},
+    {"file": "ch08b_ashes.txt", "title": "Ashes"},
     {"file": "ch09_green_glass.txt", "title": "Green Glass"},
     {"file": "ch10_contender.txt", "title": "Contender"},
     {"file": "ch11_gravity.txt", "title": "Gravity"},
     {"file": "ch12_epilogue.txt", "title": "Open Door", "epilogue": true}
+  ],
+  "side": [
+    {"file": "side_tess.txt", "title": "Tess: Four Fights", "after": 4},
+    {"file": "side_tomo.txt", "title": "Tomo: Fourth Floor", "after": 5},
+    {"file": "side_rook.txt", "title": "Rook: Three Brothers", "after": 7},
+    {"file": "side_mina.txt", "title": "Mina: The Night Shift", "after": 9},
+    {"file": "side_nori.txt", "title": "Nori: First Fight", "after": 12},
+    {"file": "side_photo.txt", "title": "Bram: The Photo", "after": 14}
   ],
   "sparring": [
     {"enemy": "punk_dex", "after": 2},
@@ -36,13 +45,15 @@
     {"enemy": "goon_vex", "after": 9},
     {"enemy": "goon_rask", "after": 9},
     {"enemy": "spark_kego", "after": 9},
-    {"enemy": "lab_guard", "after": 10},
-    {"enemy": "lab_twins", "after": 10},
-    {"enemy": "volt", "after": 10},
-    {"enemy": "semi_ilse", "after": 11},
-    {"enemy": "semi_tavi", "after": 11},
-    {"enemy": "semi_brakk", "after": 11},
-    {"enemy": "valen_final", "after": 12},
-    {"enemy": "nori", "after": 13}
+    {"enemy": "cinder_flick", "after": 10},
+    {"enemy": "cinder_soot", "after": 10},
+    {"enemy": "lab_guard", "after": 11},
+    {"enemy": "lab_twins", "after": 11},
+    {"enemy": "volt", "after": 11},
+    {"enemy": "semi_ilse", "after": 12},
+    {"enemy": "semi_tavi", "after": 12},
+    {"enemy": "semi_brakk", "after": 12},
+    {"enemy": "valen_final", "after": 13},
+    {"enemy": "nori", "after": 14}
   ]
 }
