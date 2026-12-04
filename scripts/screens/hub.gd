@@ -37,9 +37,12 @@ func _ready() -> void:
 		bg = "clinic"
 	elif int(Game.save["chapter"]) >= 13:
 		bg = "sunset_gym"
-	Sfx.music("calm")
+	Sfx.music("sunset" if int(Game.save["chapter"]) >= 10 else "calm")
 	tip = TIPS[randi() % TIPS.size()]
 	_build()
+	if params.get("sub", "") == "gear":
+		sub = "gear"
+		_build_gear()
 	if params.has("chapter_done") and params["chapter_done"] != "":
 		msg = "CHAPTER COMPLETE: " + String(params["chapter_done"]).to_upper()
 		msg_t = 4.0
@@ -56,6 +59,7 @@ func _build() -> void:
 	var items := [{"id": "story", "label": story_label}]
 	items.append({"id": "train", "label": "TRAINING", "disabled": int(Game.save["chapter"]) < 2})
 	items.append({"id": "upgrade", "label": "UPGRADES WITH BRAM", "disabled": int(Game.save["chapter"]) < 2})
+	items.append({"id": "gear", "label": "GEAR SHOP", "disabled": int(Game.save["chapter"]) < 2})
 	items.append({"id": "spar", "label": "SPARRING BOARD", "disabled": _spar_list().is_empty()})
 	var sides := _side_list()
 	var new_side := 0
@@ -106,6 +110,10 @@ func tick(delta: float) -> void:
 				"upgrade":
 					sub = "upgrade"
 					_build_upgrades()
+				"gear":
+					sub = "gear"
+					sub_menu = null
+					_build_gear()
 				"spar":
 					sub = "spar"
 					var items := []
@@ -134,6 +142,26 @@ func tick(delta: float) -> void:
 				Game.goto("training", {"type": c2, "return": {"screen": "hub", "params": {}}})
 			elif c2 != "":
 				sub = ""
+		"gear":
+			var cg: String = sub_menu.update(self)
+			if cg == "back" or cg == "__back":
+				sub = ""
+				_build()
+			elif cg != "":
+				var r := Game.gear_pick(cg)
+				match r:
+					"buy":
+						Sfx.sfx("power", 1.5)
+						msg = Art.tx("BOUGHT") + ": " + Art.tx(String(Game.gear_def(cg)["name"]))
+					"equip":
+						Sfx.sfx("select")
+						msg = Art.tx("EQUIPPED") + ": " + Art.tx(String(Game.gear_def(cg)["name"]))
+					"poor":
+						Sfx.sfx("block")
+						msg = "NOT ENOUGH GP"
+				msg_t = 1.6
+				Game.save_game()
+				_build_gear()
 		"upgrade":
 			var c3: String = sub_menu.update(self)
 			if c3 in Game.STAT_KEYS:
@@ -165,10 +193,10 @@ func tick(delta: float) -> void:
 			elif c5 != "":
 				Game.goto("story", {"side_file": c5})
 		"moves":
-			if pressed("m_right") or pressed("m_left") or (pressed("tap") and get_local_mouse_position().x > 160):
+			if pressed("m_right") or pressed("m_left") or (pressed("tap") and pointer().x > 160):
 				page = 1 - page
 				Sfx.sfx("blip")
-			elif pressed("confirm") or pressed("back") or (pressed("tap") and get_local_mouse_position().x <= 160):
+			elif pressed("confirm") or pressed("back") or (pressed("tap") and pointer().x <= 160):
 				sub = ""
 
 func _draw_combo_book() -> void:
@@ -190,6 +218,32 @@ func _draw_combo_book() -> void:
 		Art.draw_text_r(self, "x%.2f" % l[4], 300, y, Color("8a8494"))
 	Art.draw_text_c(self, "LAND A COMBO IN A FIGHT TO LEARN IT", 160, 156, Color("a0c8ff"))
 
+var _gear_looks := {}
+
+func _gear_look(g: Dictionary) -> Dictionary:
+	if not _gear_looks.has(g["id"]):
+		var raw: Dictionary = Data.fighter("kego").get("look", {}).duplicate()
+		raw["gloves"] = g["gloves"]
+		raw["shorts"] = g["shorts"]
+		_gear_looks[g["id"]] = Art.prepare_look(raw)
+	return _gear_looks[g["id"]]
+
+func _build_gear() -> void:
+	var items := []
+	for g in Game.GEAR:
+		var right := ""
+		if Game.save["gear"] == g["id"]:
+			right = "ON"
+		elif g["id"] in Game.save["gear_owned"]:
+			right = "OWNED"
+		else:
+			right = "%d GP" % int(g["cost"])
+		items.append({"id": g["id"], "label": g["name"], "right": right})
+	items.append({"id": "back", "label": "BACK"})
+	var keep: int = sub_menu.index if sub_menu != null and sub == "gear" else 0
+	sub_menu = Menu.new(items)
+	sub_menu.index = keep
+
 func _build_upgrades() -> void:
 	var items := []
 	for k in Game.STAT_KEYS:
@@ -209,8 +263,8 @@ func _draw() -> void:
 	Art.draw_text(self, "IRON LANTERN GYM" if bg != "clinic" else "MINA'S CLINIC (TEMPORARY GYM)", 4, 4, Art.C_GOLD)
 	Art.draw_text_r(self, "GP %d   %s   %s" % [int(Game.save["gp"]), Game.playtime_text(), Game.difficulty_name()], 316, 4, Art.C_WHITE)
 	Art.panel(self, Rect2(6, 18, 196, 78))
-	menu.spacing = 10
-	menu.draw(self, 12, 23, 186, false, t)
+	menu.spacing = 10 if menu.items.size() <= 7 else 9
+	menu.draw(self, 12, 22, 186, false, t)
 	# stats card
 	Art.panel(self, Rect2(6, 98, 196, 40))
 	var x := 12
@@ -236,12 +290,17 @@ func _draw() -> void:
 	if sub != "":
 		draw_rect(Rect2(0, 0, 320, 180), Color(0, 0, 0, 0.5))
 	match sub:
-		"train", "spar", "upgrade", "side":
+		"train", "spar", "upgrade", "side", "gear":
 			var h: int = sub_menu.items.size() * 10 + 24
 			Art.panel(self, Rect2(40, 90 - h / 2, 240, h), Art.C_GOLD)
-			var title: String = {"train": "TRAINING", "spar": "SPARRING BOARD", "side": "SIDE STORIES", "upgrade": "UPGRADES - GP %d" % int(Game.save["gp"])}[sub]
+			var title: String = {"train": "TRAINING", "spar": "SPARRING BOARD", "side": "SIDE STORIES", "upgrade": "UPGRADES - GP %d" % int(Game.save["gp"]), "gear": "GEAR SHOP - GP %d" % int(Game.save["gp"])}[sub]
 			Art.draw_text_c(self, title, 160, 96 - h / 2, Art.C_GOLD)
 			sub_menu.draw(self, 48, 108 - h / 2, 226, false, t)
+			if sub == "gear" and sub_menu.current_id() != "back":
+				var g: Dictionary = Game.gear_def(sub_menu.current_id())
+				draw_rect(Rect2(90, 90 + h / 2 + 1, 140, 12), Color(0.05, 0.04, 0.09, 0.95))
+				Art.draw_text_c(self, Art.tx("BONUS") + ": " + Art.tx(String(g["perk"])), 160, 90 + h / 2 + 4, Color("a0c8ff"))
+				Art.draw_fighter(self, _gear_look(g), "idle" if fmod(t * 2.5, 2.0) < 1.0 else "idle2", 300, 150, -1, t)
 			if sub == "upgrade" and sub_menu.current_id() in Game.STAT_INFO:
 				Art.draw_text_c(self, Game.STAT_INFO[sub_menu.current_id()], 160, 90 + h / 2 + 4, Color("a0c8ff"))
 		"moves":

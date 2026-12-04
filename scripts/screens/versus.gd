@@ -10,7 +10,9 @@ const MODES := [
 	{"id": "training", "label": "TRAINING ROOM", "info": "A DUMMY THAT NEVER DIES. PRACTICE COMBOS."},
 ]
 const STAGES := ["random", "gym", "street_night", "rain_street", "pit", "arena_small", "arena_league", "stadium", "rooftop",
-	"lab", "old_arena", "dawn_road", "river", "snow_roof", "stairs", "dream", "sunset_gym"]
+	"lab", "old_arena", "dawn_road", "river", "snow_roof", "stairs", "dream", "sunset_gym", "beach", "space"]
+## Shown first in the grid, and always playable.
+const STARS := ["kego", "patrko", "alien"]
 const DUMMIES := ["stand", "guard", "jab", "counter", "cpu"]
 const COLS := 12
 
@@ -25,16 +27,23 @@ var pick := [0, 1]
 var cfg := {"level": 3, "level_1": 3, "rounds": 3, "stage": 0, "dummy": "stand"}
 
 func _ready() -> void:
-	Sfx.music("title")
+	Sfx.music("arcade")
 	var unlocked: Array = Game.save.get("versus", ["kego"]) if Game.has_save() else ["kego"]
 	var beaten: Array = Game.save.get("defeated", []) if Game.has_save() else []
 	var done: bool = Game.save.get("completed", false) if Game.has_save() else false
+	var order: Array = []
+	for id in STARS:
+		if Data.fighters.has(id):
+			order.append(id)
 	for id in Data.fighters:
+		if not id in order:
+			order.append(id)
+	for id in order:
 		var f: Dictionary = Data.fighters[id]
 		if f.get("versus", true) == false:
 			continue
 		roster_b.append(id)
-		if done or id == "kego" or id in unlocked or id in beaten:
+		if done or id in STARS or f.get("always", false) or id in unlocked or id in beaten:
 			roster_p.append(id)
 	if not last.is_empty():
 		sub = last.get("sub", "versus")
@@ -118,7 +127,7 @@ func tick(_delta: float) -> void:
 			var n := ros.size()
 			pick[side] = pick[side] % n
 			if pressed("tap"):
-				var mp := get_local_mouse_position()
+				var mp := pointer()
 				for i in n:
 					if _grid_rect(i).has_point(mp):
 						if pick[side] == i:
@@ -191,6 +200,8 @@ func _start() -> void:
 	if st == "random":
 		st = STAGES[1 + randi() % (STAGES.size() - 1)]
 	var p := {"player": me, "enemy": e, "mode": sub, "rounds": int(cfg["rounds"]), "bg": st, "bot_level": int(cfg["level"])}
+	if sub == "survival":
+		p["music"] = "survival"
 	match sub:
 		"watch":
 			p["bot_level_1"] = int(cfg["level_1"])

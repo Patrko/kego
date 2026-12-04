@@ -17,6 +17,12 @@ var plan := [
 	["fight", {"enemy": "league_oda", "mode": "versus", "bg": "dawn_road", "bot_level": 3}, 3.0, {"touch": "on"}],
 	["settings", {}, 1.0, {"lang": "ar"}],
 	["title", {}, 1.5, {"lang": "ar"}],
+	["story", {}, 3.5, {"file": "ch02_iron_lantern.txt", "find": "mitts", "bg": "gym", "lang": "ar"}],
+	["hub", {}, 1.5, {"lang": "ar"}],
+	["fight", {"enemy": "alien", "player": "patrko", "mode": "demo", "bg": "beach"}, 5.0, {}],
+	["fight", {"enemy": "patrko", "player": "alien", "mode": "demo", "bg": "space"}, 6.0, {}],
+	["jukebox", {}, 2.0, {}],
+	["hub", {"sub": "gear"}, 1.5, {}],
 	["ending", {"credits_only": true}, 9.0, {}],
 ]
 var i := 0

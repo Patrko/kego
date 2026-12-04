@@ -39,6 +39,16 @@ const SONGS := {
 		"lead": "B4 - - - G4 - - - | E4 - - - - - . . | D5 - - - B4 - G4 - | A4 - - - - - . . | B4 - - - E5 - - - | G5 - - - E5 - C5 - | A4 - C5 - E5 - D5 - | D#5 - - - - - . .", "lead_vol": 0.11},
 	"hope": {"bpm": 100, "chords": ["F", "G", "Em", "Am", "F", "G", "C", "C"], "drums": "k...s...k.k.s...",
 		"lead": "A4 - C5 - F5 - - - | G5 - F5 - E5 - D5 - | E5 - - - B4 - - - | C5 - - - - - . . | A4 - C5 - F5 - A5 - | G5 - - - F5 - E5 - | E5 - - - D5 - C5 - | C5 - - - - - - .", "lead_vol": 0.12},
+	"party": {"bpm": 124, "chords": ["C", "F", "G", "C", "Am", "F", "G", "G"], "drums": "k.hsk.hsk.hsk.hs",
+		"lead": "C5 . E5 G5 . E5 C5 . | F5 - A5 - G5 . F5 . | D5 . G5 . B5 - A5 G5 | C6 - - - G5 - - . | A5 . G5 E5 . C5 E5 . | F5 - E5 - D5 - C5 - | B4 . D5 . G5 . F5 . | E5 - D5 - B4 - G4 -", "lead_vol": 0.13},
+	"space": {"bpm": 112, "chords": ["Am7", "F", "Dm7", "Esus", "Am7", "F", "G", "E"], "drums": "k...s.h.k.k.s.h.",
+		"lead": "A4 . E5 . A5 . G5 . | F5 - - - C5 - A4 . | D5 . F5 . A5 . C6 . | B5 - - - E5 - - . | A5 . G5 . E5 . C5 . | F5 - A5 - C6 - A5 - | G5 . D5 . B4 . D5 . | E5 - - - G#5 - - -", "lead_vol": 0.12},
+	"arcade": {"bpm": 138, "chords": ["D", "A", "Bm", "G", "D", "A", "G", "A"], "drums": "k.hsk.hs",
+		"lead": "D5 . F#5 . A5 . F#5 . | E5 - A5 - C#6 - A5 . | B5 . A5 . F#5 . D5 . | G5 - - - B5 - - . | A5 . F#5 . D5 . F#5 . | E5 - C#5 - E5 - A5 - | G5 . F#5 . E5 . D5 . | E5 - - - A4 - C#5 -", "lead_vol": 0.13},
+	"survival": {"bpm": 162, "chords": ["Gm", "Gm", "D#", "F", "Gm", "Gm", "D#", "D"], "drums": "kkhsk.hskkhsk.ss",
+		"lead": "G5 . G5 . A#5 . G5 . | D6 - C6 - A#5 - A5 - | G5 . G5 . A#5 . C6 . | A5 - - - F5 - - - | G5 . A#5 . D6 . G6 . | F6 - D#6 - D6 - C6 - | A#5 . G5 . D#5 . G5 . | F#5 - - - D5 - - -", "lead_vol": 0.12},
+	"sunset": {"bpm": 96, "chords": ["G", "D", "Em", "C", "G", "D", "C", "D"], "drums": "k...h...k.k.h...",
+		"lead": "B4 - D5 - G5 - - . | F#5 - E5 - D5 - - . | E5 - G5 - B5 - - . | A5 - G5 - E5 - - . | D5 - G5 - B5 - D6 - | C6 - B5 - A5 - F#5 - | G5 - - - E5 - C5 - | D5 - - - - - . .", "lead_vol": 0.12},
 }
 
 func _ready() -> void:

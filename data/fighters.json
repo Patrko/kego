@@ -1,7 +1,7 @@
 {
   "kego": {
     "name": "Kego", "title": "The Last Boxer", "hp": 100, "power": 1.0, "speed": 1.0, "stamina": 100,
-    "look": {"skin": "#c68642", "hair": "#1a1410", "hair_style": "spiky", "band": "#e04848", "gloves": "#d83030", "shorts": "#b02828", "shoes": "#f0f0f0"},
+    "look": {"skin": "#dbac90", "hair": "#1a1410", "hair_style": "spiky", "band": "#e04848", "gloves": "#d83030", "shorts": "#b02828", "shoes": "#f0f0f0"},
     "ai": {"aggression": 0.6, "reaction": 0.3, "guard": 0.5, "dodge": 0.2, "combo": 0.5},
     "techniques": ["guard", "dash", "duck", "uppercut", "body_blow", "counter"]
   },
@@ -192,7 +192,7 @@
   },
   "spark_kego": {
     "name": "Spark Kego", "title": "What If", "hp": 180, "power": 1.1, "speed": 1.15, "reward": 300, "rounds": 3, "bg": "dream", "music": "boss",
-    "look": {"skin": "#c68642", "hair": "#f0f0f0", "hair_style": "spiky", "band": "#9a40ff", "gloves": "#5a20a0", "shorts": "#2a0a4a", "shoes": "#1a1a1a", "aura": "#c060ff", "eyes": "#ff40ff"},
+    "look": {"skin": "#dbac90", "hair": "#f0f0f0", "hair_style": "spiky", "band": "#9a40ff", "gloves": "#5a20a0", "shorts": "#2a0a4a", "shoes": "#1a1a1a", "aura": "#c060ff", "eyes": "#ff40ff"},
     "ai": {"aggression": 0.6, "reaction": 0.26, "guard": 0.5, "dodge": 0.3, "combo": 0.55, "power_rate": 0.5},
     "powers": [
       {"id": "wish", "kind": "projectile", "elem": "dark", "name": "WISH FIRE", "dmg": 10, "cd": 3.0, "speed": 170, "color": "#c060ff"},
@@ -291,5 +291,25 @@
     "name": "Nori", "title": "The Next One", "hp": 80, "power": 0.7, "speed": 1.1, "reward": 100, "bg": "sunset_gym", "music": "hope",
     "look": {"skin": "#b07a50", "hair": "#1a1410", "hair_style": "ponytail", "band": "#e04848", "gloves": "#e04848", "shorts": "#e8e8e8", "build": "kid"},
     "ai": {"aggression": 0.5, "reaction": 0.4, "guard": 0.4, "dodge": 0.2, "combo": 0.4}
+  },
+  "patrko": {
+    "name": "Patrko", "title": "The Starfish", "hp": 135, "power": 1.1, "speed": 0.95, "stamina": 110, "rounds": 3, "bg": "beach", "music": "party", "always": true,
+    "look": {"skin": "#f4a0b8", "hair": "#b0486e", "hair_style": "star", "shorts": "#7b3fc4", "gloves": "#ffd25a", "shoes": "#f4a0b8", "build": "big"},
+    "ai": {"aggression": 0.6, "reaction": 0.33, "guard": 0.35, "dodge": 0.15, "combo": 0.45, "power_rate": 0.5, "moves": {"jab": 2, "cross": 3, "hook": 3, "body": 2}},
+    "powers": [
+      {"id": "spin", "kind": "dash_strike", "name": "STAR SPIN", "dmg": 10, "cd": 4.5, "color": "#ff7ab0"},
+      {"id": "belly", "kind": "slam", "name": "BELLY FLOP", "dmg": 11, "cd": 7.5, "color": "#f4a0b8"},
+      {"id": "tough", "kind": "armor", "name": "SQUISHY", "dur": 3.0, "cd": 10.0}
+    ]
+  },
+  "alien": {
+    "name": "Alien", "title": "Best Friend From Space", "hp": 115, "power": 1.0, "speed": 1.2, "stamina": 110, "rounds": 3, "bg": "space", "music": "space", "always": true,
+    "look": {"skin": "#9cff3a", "hair": "#4c8a1a", "hair_style": "antenna", "extra_col": "#ff5af0", "big_eyes": true, "eyes": "#0a0a12", "shorts": "#3a2a6a", "gloves": "#c8c8e0", "shoes": "#c8c8e0", "build": "slim"},
+    "ai": {"aggression": 0.55, "reaction": 0.28, "guard": 0.3, "dodge": 0.35, "combo": 0.5, "power_rate": 0.55, "range": 50},
+    "powers": [
+      {"id": "ray", "kind": "projectile", "elem": "bolt", "name": "RAY GUN", "dmg": 7, "cd": 3.0, "speed": 230, "color": "#9cff3a"},
+      {"id": "warp", "kind": "teleport", "name": "WARP", "dmg": 9, "cd": 4.0, "color": "#ff5af0"},
+      {"id": "beam", "kind": "lightning", "name": "UFO BEAM", "dmg": 10, "cd": 7.5, "color": "#9cff3a"}
+    ]
   }
 }

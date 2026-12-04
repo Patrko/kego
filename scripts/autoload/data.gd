@@ -46,6 +46,16 @@ func fighter(id: String) -> Dictionary:
 
 ## Prepared (color-converted) look for a fighter or character id.
 func look(id: String) -> Dictionary:
+	if id == "kego":
+		var g: Dictionary = Game.gear_now()
+		if not g.is_empty() and g["id"] != "classic":
+			var key: String = "kego|" + String(g["id"])
+			if not _looks.has(key):
+				var raw0: Dictionary = fighters["kego"].get("look", {}).duplicate()
+				raw0["gloves"] = g["gloves"]
+				raw0["shorts"] = g["shorts"]
+				_looks[key] = Art.prepare_look(raw0)
+			return _looks[key]
 	if _looks.has(id):
 		return _looks[id]
 	var raw := {}

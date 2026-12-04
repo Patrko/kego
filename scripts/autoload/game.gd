@@ -2,7 +2,7 @@ extends Node
 ## Global game state: input map, settings, save/load (with version migration),
 ## player progression, and the online update check.
 
-const VERSION := "1.1.0"
+const VERSION := "1.2.0"
 const SAVE_VERSION := 2
 ## Story chapter files added after v1.0 (inserted before this index). Used to move old saves.
 const INSERTED_CHAPTER_AT := 9
@@ -14,6 +14,16 @@ const STAT_NAMES := {"power": "POWER", "speed": "SPEED", "guard": "GUARD", "stam
 const STAT_INFO := {"power": "+6% punch damage", "speed": "faster feet and hands", "guard": "less chip damage, cheaper blocks",
 	"stamina": "+10 stamina, faster recovery", "chin": "+12 max health"}
 const STAT_MAX := 10
+## Gear shop: glove + shorts sets for Kego. Each set has a small bonus.
+const GEAR := [
+	{"id": "classic", "name": "RED CLASSIC", "cost": 0, "gloves": "#d83030", "shorts": "#b02828", "perk": "NO BONUS", "bonus": {}},
+	{"id": "ice", "name": "ICE BLUE", "cost": 250, "gloves": "#7ad0ff", "shorts": "#1a3a6a", "perk": "+5% SPEED", "bonus": {"speed": 0.05}},
+	{"id": "star", "name": "STAR PINK", "cost": 250, "gloves": "#ff7ab0", "shorts": "#7b3fc4", "perk": "+12 HP", "bonus": {"hp": 12}},
+	{"id": "lime", "name": "ALIEN LIME", "cost": 250, "gloves": "#9cff3a", "shorts": "#2a1a4a", "perk": "+15 STAMINA", "bonus": {"stamina": 15}},
+	{"id": "shadow", "name": "SHADOW", "cost": 350, "gloves": "#2a2a32", "shorts": "#101014", "perk": "+6% GUARD", "bonus": {"defense": 0.06}},
+	{"id": "gold", "name": "GOLD LANTERN", "cost": 450, "gloves": "#ffd25a", "shorts": "#2a2a2a", "perk": "+6% POWER", "bonus": {"power": 0.06}},
+	{"id": "champ", "name": "CHAMP WHITE", "cost": 700, "gloves": "#f0f0f0", "shorts": "#d8b040", "perk": "+3% ALL, +5 HP", "bonus": {"power": 0.03, "speed": 0.03, "defense": 0.03, "hp": 5, "stamina": 5}},
+]
 const TECH_INFO := {
 	"guard": ["GUARD", "Hold BACK to block high. Hold BACK+DOWN to block low."],
 	"dash": ["SLIP", "SPACE: quick dash. Invincible at the start. Dodges powers."],
@@ -43,7 +53,22 @@ func _ready() -> void:
 	save = new_save_data()
 	call_deferred("check_update")
 
+## Taps are caught as events, so a quick phone tap (press and release in one frame) still counts.
+var tap_pending := false
+var tap_now := false
+var pointer := Vector2(-999, -999)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch or event is InputEventScreenDrag or event is InputEventMouse:
+		pointer = event.position
+	if event is InputEventScreenTouch and event.pressed and event.index == 0:
+		tap_pending = true
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		tap_pending = true
+
 func _process(delta: float) -> void:
+	tap_now = tap_pending
+	tap_pending = false
 	if in_game:
 		save["playtime"] = float(save.get("playtime", 0.0)) + delta
 
@@ -173,6 +198,7 @@ func new_save_data() -> Dictionary:
 		"flags": {}, "defeated": [], "spar_wins": {}, "versus": ["kego"],
 		"losses": {}, "training_best": {}, "fights_won": 0, "fights_lost": 0,
 		"playtime": 0.0, "completed": false, "combos": [], "side_done": [],
+		"gear": "classic", "gear_owned": ["classic"],
 	}
 
 func has_save() -> bool:
@@ -288,6 +314,33 @@ func mark_defeated(id: String) -> void:
 	if f.get("versus", true) and not id in save["versus"]:
 		save["versus"].append(id)
 
+func gear_def(id: String) -> Dictionary:
+	for g in GEAR:
+		if g["id"] == id:
+			return g
+	return GEAR[0]
+
+## Kego's current gear set (only in story mode).
+func gear_now() -> Dictionary:
+	if not in_game:
+		return {}
+	return gear_def(String(save.get("gear", "classic")))
+
+## Buys or equips a gear set. Returns "equip", "buy", "poor" or "".
+func gear_pick(id: String) -> String:
+	var g := gear_def(id)
+	if g["id"] != id:
+		return ""
+	if id in save["gear_owned"]:
+		save["gear"] = id
+		return "equip"
+	if int(save["gp"]) < int(g["cost"]):
+		return "poor"
+	save["gp"] = int(save["gp"]) - int(g["cost"])
+	save["gear_owned"].append(id)
+	save["gear"] = id
+	return "buy"
+
 ## Fighter definition for a player-controlled fighter, with Kego's upgrades applied.
 func player_def(id: String = "kego") -> Dictionary:
 	var d: Dictionary = Data.fighter(id).duplicate(true)
@@ -298,6 +351,12 @@ func player_def(id: String = "kego") -> Dictionary:
 		d["defense"] = float(d.get("defense", 1.0)) * (1.0 + 0.04 * stat("guard"))
 		d["stamina"] = float(d.get("stamina", 100)) + 10.0 * stat("stamina")
 		d["techniques"] = save["techniques"].duplicate()
+		var b: Dictionary = gear_now().get("bonus", {})
+		d["hp"] = float(d["hp"]) + float(b.get("hp", 0))
+		d["stamina"] = float(d["stamina"]) + float(b.get("stamina", 0))
+		d["power"] = float(d["power"]) * (1.0 + float(b.get("power", 0)))
+		d["speed"] = float(d["speed"]) * (1.0 + float(b.get("speed", 0)))
+		d["defense"] = float(d["defense"]) * (1.0 + float(b.get("defense", 0)))
 	elif id == "kego":
 		d["techniques"] = TECH_INFO.keys()
 	return d

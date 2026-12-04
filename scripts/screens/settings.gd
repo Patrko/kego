@@ -60,7 +60,7 @@ func _change(id: String, d: int) -> void:
 
 func tick(_delta: float) -> void:
 	if confirm_delete:
-		if pressed("confirm") or (pressed("tap") and get_local_mouse_position().x < 160):
+		if pressed("confirm") or (pressed("tap") and pointer().x < 160):
 			Game.delete_save()
 			confirm_delete = false
 			_build()

@@ -1,9 +1,9 @@
 {
   "narrator": {"name": "", "color": "#c8c0e0"},
   "kego": {"name": "Kego", "color": "#ff7a6a", "look_of": "kego"},
-  "kego_kid": {"name": "Little Kego", "color": "#ff7a6a", "look": {"skin": "#c68642", "hair": "#1a1410", "hair_style": "spiky", "top": "#e04848", "gloves": "#c68642", "shorts": "#3a3a5a", "build": "kid"}},
-  "kego_coat": {"name": "Kego", "color": "#ff7a6a", "look": {"skin": "#c68642", "hair": "#1a1410", "hair_style": "spiky", "band": "#e04848", "top": "#3a2a2a", "sleeves": true, "pants": "#2a2a3a", "gloves": "#c68642", "shorts": "#2a2a3a"}},
-  "kego_older": {"name": "Coach Kego", "color": "#ff7a6a", "look": {"skin": "#c68642", "hair": "#2a2420", "hair_style": "spiky", "band": "#e04848", "top": "#5a2a2a", "sleeves": true, "pants": "#2a2a3a", "gloves": "#c68642", "shorts": "#2a2a3a", "scar": true}},
+  "kego_kid": {"name": "Little Kego", "color": "#ff7a6a", "look": {"skin": "#dbac90", "hair": "#1a1410", "hair_style": "spiky", "top": "#e04848", "gloves": "#dbac90", "shorts": "#3a3a5a", "build": "kid"}},
+  "kego_coat": {"name": "Kego", "color": "#ff7a6a", "look": {"skin": "#dbac90", "hair": "#1a1410", "hair_style": "spiky", "band": "#e04848", "top": "#3a2a2a", "sleeves": true, "pants": "#2a2a3a", "gloves": "#dbac90", "shorts": "#2a2a3a"}},
+  "kego_older": {"name": "Coach Kego", "color": "#ff7a6a", "look": {"skin": "#dbac90", "hair": "#2a2420", "hair_style": "spiky", "band": "#e04848", "top": "#5a2a2a", "sleeves": true, "pants": "#2a2a3a", "gloves": "#dbac90", "shorts": "#2a2a3a", "scar": true}},
   "daro": {"name": "Daro", "color": "#ffd25a", "look_of": "daro"},
   "bram": {"name": "Bram", "color": "#d8b070", "look": {"skin": "#d8a880", "hair": "#a8a8a8", "hair_style": "bald", "beard": "#c8c8c8", "top": "#5a4a3a", "sleeves": true, "pants": "#3a3a4a", "gloves": "#d8a880", "shorts": "#3a3a4a", "build": "big"}},
   "bram_young": {"name": "Bram", "color": "#d8b070", "look": {"skin": "#d8a880", "hair": "#4a3020", "hair_style": "short", "beard": "#4a3020", "top": "#5a4a3a", "sleeves": true, "pants": "#3a3a4a", "gloves": "#d8a880", "shorts": "#3a3a4a", "build": "big"}},

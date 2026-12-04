@@ -18,6 +18,7 @@ func _ready() -> void:
 		items.append({"id": "continue", "label": "CONTINUE"})
 	items.append({"id": "new", "label": "NEW GAME"})
 	items.append({"id": "versus", "label": "BOT FIGHT"})
+	items.append({"id": "jukebox", "label": "JUKEBOX"})
 	items.append({"id": "settings", "label": "SETTINGS"})
 	items.append({"id": "credits", "label": "CREDITS"})
 	if not OS.has_feature("web"):
@@ -62,6 +63,8 @@ func tick(delta: float) -> void:
 			Game.goto("versus")
 		"settings":
 			Game.goto("settings")
+		"jukebox":
+			Game.goto("jukebox")
 		"credits":
 			Game.goto("ending", {"credits_only": true})
 		"quit":

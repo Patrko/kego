@@ -764,7 +764,7 @@ static func survival_next(prev: Dictionary, hp_left: float) -> Dictionary:
 		if Data.fighters[id].get("versus", true) and id != prev.get("player", "kego"):
 			pool.append(id)
 	var e: String = pool[randi() % pool.size()]
-	var bgs := ["gym", "street_night", "pit", "arena_small", "arena_league", "rooftop", "stadium", "lab", "old_arena", "dawn_road"]
+	var bgs := ["gym", "street_night", "pit", "arena_small", "arena_league", "rooftop", "stadium", "lab", "old_arena", "dawn_road", "beach", "space"]
 	var p := prev.duplicate(true)
 	p["enemy"] = e
 	p["survival"] = sv
@@ -809,7 +809,7 @@ func _pause_update() -> void:
 				Game.goto("hub")
 
 func menu_tap() -> bool:
-	return Input.is_action_just_pressed("tap")
+	return Game.tap_now
 
 # ------------------------------------------------------------ powers / fx api (called by fighters)
 func focus_active() -> bool:

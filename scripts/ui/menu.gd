@@ -40,7 +40,7 @@ func _hit(p: Vector2) -> int:
 
 ## Returns the chosen id, "__back" on cancel, or "" if nothing happened.
 func update(screen) -> String:
-	var mp: Vector2 = screen.get_local_mouse_position()
+	var mp: Vector2 = screen.pointer()
 	if mp.distance_to(_last_mouse) > 0.5:
 		_last_mouse = mp
 		var h := _hit(mp)

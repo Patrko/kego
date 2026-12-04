@@ -11,7 +11,7 @@ const FLOOR := 150
 const BACKGROUNDS := ["black", "street_day", "street_night", "rain_street", "clinic", "gym", "gym_night",
 	"burning_gym", "pit", "arena_small", "arena_league", "stadium", "rooftop", "lab", "office",
 	"dream", "cemetery", "sunset_gym", "old_arena", "ruins", "dawn_road", "stairs", "river", "snow_roof",
-	"locker_room", "ashes"]
+	"locker_room", "ashes", "beach", "space"]
 const RING_BGS := ["arena_small", "arena_league", "stadium", "old_arena"]
 
 const C_WHITE := Color("f2ecdc")
@@ -82,8 +82,23 @@ func _ready() -> void:
 	var f = load("res://fonts/NotoSansArabic-Bold.ttf")
 	if f is Font:
 		ar_font = f.duplicate()
-		if ar_font is FontFile and ThemeDB.fallback_font != null:
-			ar_font.fallbacks = [ThemeDB.fallback_font]
+		if ar_font is FontFile:
+			# Pixel look: draw glyphs at game size (1x) with hard edges, then scale up
+			# like the rest of the art, so Arabic matches the blocky English font.
+			var ff: FontFile = ar_font
+			ff.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+			ff.oversampling = 1.0
+			ff.hinting = TextServer.HINTING_NORMAL
+			ff.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+			ff.generate_mipmaps = false
+			if ThemeDB.fallback_font != null:
+				var fb: Font = ThemeDB.fallback_font.duplicate()
+				if fb is FontFile:
+					fb.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+					fb.oversampling = 1.0
+					fb.hinting = TextServer.HINTING_NORMAL
+					fb.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+				ff.fallbacks = [fb]
 	var d = null
 	if FileAccess.file_exists("res://data/lang/ar.json"):
 		d = JSON.parse_string(FileAccess.open("res://data/lang/ar.json", FileAccess.READ).get_as_text())
@@ -126,7 +141,7 @@ func has_glyph(ch: String) -> bool:
 	return ch == " " or _font.has(ch.to_upper()) or is_arabic(ch)
 
 func _ar_size(s: int) -> int:
-	return 9 + (s - 1) * 7
+	return 10 + (s - 1) * 7
 
 func _raw_width(t: String, s: int) -> int:
 	if is_arabic(t) and ar_font != null:
@@ -146,9 +161,9 @@ func draw_text(ci: CanvasItem, t: String, x: float, y: float, col: Color, s: int
 func _draw_raw(ci: CanvasItem, t: String, x: float, y: float, col: Color, s: int, shadow: bool) -> int:
 	if is_arabic(t) and ar_font != null:
 		var fs := _ar_size(s)
-		var base := Vector2(x, y + fs * 0.62)
+		var base := Vector2(round(x), round(y + fs * 0.62))
 		if shadow:
-			ci.draw_string(ar_font, base + Vector2(s * 0.6, s * 0.6), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0, 0, 0, col.a * 0.85))
+			ci.draw_string(ar_font, base + Vector2(s, s), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0, 0, 0, col.a * 0.85))
 		ci.draw_string(ar_font, base, t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
 		return _raw_width(t, s)
 	var up := t.to_upper()
@@ -525,6 +540,10 @@ func _draw_head(ci: CanvasItem, L: Dictionary, hx: float, top: float, expr: Stri
 		_r(ci, Rect2(x0 + 5, ey, 2, 1), eye)
 	elif expr == "closed" or expr == "sad":
 		_r(ci, Rect2(x0 + 5, ey + 1, 2, 1), eye)
+	elif L.has("big_eyes"):
+		_r(ci, Rect2(x0 + 4, ey - 1, 4, 3), eye)
+		if not _ol:
+			_r(ci, Rect2(x0 + 5, ey - 1, 1, 1), Color(1, 1, 1, 0.8 * a))
 	else:
 		_r(ci, Rect2(x0 + 6, ey, 1, 2), eye)
 		if not _ol:
@@ -606,6 +625,24 @@ func _draw_head(ci: CanvasItem, L: Dictionary, hx: float, top: float, expr: Stri
 			_r(ci, Rect2(x0, top + 2, 2, 2), hair)
 		"hood":
 			pass
+		"star":
+			# pointed starfish head
+			var sl := skin.lightened(0.18)
+			_r(ci, Rect2(x0 + 1, top - 2, 6, 2), skin)
+			_r(ci, Rect2(x0 + 2, top - 4, 4, 2), skin)
+			_r(ci, Rect2(x0 + 3, top - 6, 2, 2), skin)
+			_r(ci, Rect2(x0 + 3, top - 7, 1, 1), skin)
+			_r(ci, Rect2(x0 + 3, top - 4, 1, 3), sl)
+			_r(ci, Rect2(x0 + 1, top + 1, 1, 1), skin_d)
+			_r(ci, Rect2(x0 + 6, top - 1, 1, 1), skin_d)
+		"antenna":
+			var bulb: Color = _col(L.get("extra_col", Color("ff5af0")), flash); bulb.a = a
+			_r(ci, Rect2(x0 + 1, top - 1, 6, 1), skin)
+			_r(ci, Rect2(x0 + 2, top - 5, 1, 4), skin_d)
+			_r(ci, Rect2(x0 + 6, top - 5, 1, 4), skin_d)
+			var glow := 1 if fmod(t * 2.0, 1.0) < 0.5 else 0
+			_r(ci, Rect2(x0 + 1, top - 7, 2, 2), bulb.lightened(0.3 * glow))
+			_r(ci, Rect2(x0 + 6, top - 7, 2, 2), bulb.lightened(0.3 * (1 - glow)))
 		"crown":
 			_r(ci, Rect2(x0, top - 1, 8, 3), hair)
 			_r(ci, Rect2(x0 - 1, top + 1, 3, 8), hair)
@@ -1194,6 +1231,73 @@ func _draw_bg(ci: CanvasItem, bg_name: String, t: float) -> void:
 			_floor(ci, Color("6a6a70"), Color("8a8a90"))
 			for i in 10:
 				ci.draw_rect(Rect2(i * 32, FLOOR, 1, 30), Color("5a5a60"))
+		"beach":
+			_sky(ci, Color("3a98e0"), Color("c8ecf8"), 104, 10)
+			ci.draw_rect(Rect2(240, 18, 18, 18), Color("fff0a0"))
+			ci.draw_rect(Rect2(238, 20, 22, 14), Color("fff0a0"))
+			_sun(ci, 249, 27, 9, Color("fff8d0"))
+			for i in 3:
+				var cx: float = fposmod(i * 120.0 + t * (4.0 + i), W + 60.0) - 40.0
+				ci.draw_rect(Rect2(cx, 22 + i * 14, 28, 5), Color(1, 1, 1, 0.8))
+				ci.draw_rect(Rect2(cx + 6, 19 + i * 14, 14, 4), Color(1, 1, 1, 0.8))
+			ci.draw_rect(Rect2(0, 100, W, 30), Color("2a78c8"))
+			ci.draw_rect(Rect2(0, 100, W, 2), Color("8ad0f8"))
+			for i in 20:
+				var wx: float = fposmod(i * 41.0 + t * 10.0, W + 20.0) - 10.0
+				ci.draw_rect(Rect2(wx, 106 + (i % 5) * 5, 10, 1), Color(1, 1, 1, 0.4))
+			ci.draw_rect(Rect2(0, 126, W, 24), Color("f0dca0"))
+			for i in 10:
+				var wv: float = sin(t * 2.0 + i) * 3.0
+				ci.draw_rect(Rect2(i * 34 + wv, 126, 22, 2), Color(1, 1, 1, 0.55))
+			# palm
+			for i in 12:
+				ci.draw_rect(Rect2(34 + int(i * 0.6), 138 - i * 6, 5, 7), Color("8a5a30") if i % 2 == 0 else Color("a06a3a"))
+			var sway: float = sin(t * 1.5) * 2.0
+			for leaf in [Vector2(-18, -4), Vector2(16, -2), Vector2(-10, 6), Vector2(14, 8), Vector2(0, -8)]:
+				ci.draw_rect(Rect2(42 + leaf.x + sway, 66 + leaf.y, 20, 4), Color("3a9a3a"))
+				ci.draw_rect(Rect2(46 + leaf.x + sway, 70 + leaf.y, 12, 3), Color("2a7a2a"))
+			ci.draw_rect(Rect2(40, 72, 4, 4), Color("6a4020"))
+			ci.draw_rect(Rect2(46, 74, 4, 4), Color("6a4020"))
+			# umbrella + sign
+			ci.draw_rect(Rect2(286, 100, 2, 40), Color("e8e8e8"))
+			ci.draw_rect(Rect2(266, 96, 42, 5), Color("ff5a7a"))
+			ci.draw_rect(Rect2(272, 93, 30, 3), Color("ffd25a"))
+			ci.draw_rect(Rect2(200, 112, 2, 26), Color("6a4a2a"))
+			ci.draw_rect(Rect2(176, 104, 52, 10), Color("8a6a40"))
+			draw_text(ci, "STAR BEACH", 179, 106, Color("ffe8c0"), 1, false)
+			_floor(ci, Color("e0c888"), Color("f8e8b8"))
+			for i in 14:
+				ci.draw_rect(Rect2(fposmod(i * 29.0, W), 156 + (i * 7) % 20, 2, 1), Color("c8b070"))
+		"space":
+			_sky(ci, Color("04020c"), Color("1c0f40"), FLOOR, 12)
+			_stars(ci, 77, 70, t, 140)
+			# ringed planet
+			var pr := 24
+			for yy in range(-pr, pr):
+				var hw: float = sqrt(float(pr * pr - yy * yy))
+				var pc := Color("c06aff").lerp(Color("5a2a9a"), float(yy + pr) / (pr * 2.0))
+				ci.draw_rect(Rect2(250 - hw, 46 + yy, hw * 2.0, 1), pc)
+			ci.draw_rect(Rect2(214, 45, 72, 2), Color("ffd8a0"))
+			ci.draw_rect(Rect2(220, 47, 60, 1), Color("c8a070"))
+			# little earth
+			ci.draw_rect(Rect2(52, 22, 12, 12), Color("2a6ad0"))
+			ci.draw_rect(Rect2(54, 24, 5, 4), Color("4aa84a"))
+			ci.draw_rect(Rect2(58, 29, 4, 3), Color("4aa84a"))
+			# ufo
+			var ux: float = 160.0 + sin(t * 0.7) * 90.0
+			var uy: float = 70.0 + sin(t * 2.0) * 4.0
+			ci.draw_rect(Rect2(ux - 7, uy - 5, 14, 5), Color(0.6, 1.0, 0.4, 0.75))
+			ci.draw_rect(Rect2(ux - 16, uy, 32, 4), Color("a0a0b8"))
+			ci.draw_rect(Rect2(ux - 12, uy + 4, 24, 2), Color("6a6a80"))
+			for i in 4:
+				var on := int(t * 6.0 + i) % 4 == 0
+				ci.draw_rect(Rect2(ux - 12 + i * 7, uy + 1, 2, 2), Color("ff5af0") if on else Color("ffe060"))
+			ci.draw_rect(Rect2(ux - 8, uy + 6, 16, FLOOR - uy - 6), Color(0.6, 1.0, 0.3, 0.06 + 0.03 * sin(t * 5.0)))
+			# moon floor + craters
+			_floor(ci, Color("5a5868"), Color("8a88a0"))
+			for c in [Vector2(30, 160), Vector2(120, 168), Vector2(210, 158), Vector2(290, 170)]:
+				ci.draw_rect(Rect2(c.x, c.y, 18, 4), Color("44424f"))
+				ci.draw_rect(Rect2(c.x + 2, c.y - 1, 14, 1), Color("74728a"))
 		"ashes":
 			_sky(ci, Color("6a6a70"), Color("a8a0a0"))
 			_skyline(ci, 141, 136, Color("5a5458"), Color("8a8080"), 30, 70, 0.0)

@@ -349,7 +349,7 @@ func tick(delta: float) -> void:
 			act["walking"] = true
 		else:
 			act["walking"] = false
-	var mp := get_local_mouse_position()
+	var mp := pointer()
 	var tap_menu := pressed("tap") and Rect2(0, 0, 70, 13).has_point(mp)
 	if (pressed("pause") or tap_menu) and waiting in ["say", "choice", "wait"]:
 		Game.goto("hub")

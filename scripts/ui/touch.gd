@@ -19,6 +19,9 @@ var touches := {}   # index -> "stick" or action id
 var stick_vec := Vector2.ZERO
 var held := {}
 var active := false
+# Releases wait one frame, so a quick tap still shows up as a press.
+var release_later: Array = []
+var release_now: Array = []
 
 func _ready() -> void:
 	z_index = 900
@@ -36,6 +39,11 @@ func _process(_delta: float) -> void:
 		active = w
 		if not active:
 			_release_all()
+	for a in release_now:
+		if not held.has(a):
+			Input.action_release(a)
+	release_now = release_later
+	release_later = []
 	visible = active
 	if active:
 		queue_redraw()
@@ -44,6 +52,8 @@ func _release_all() -> void:
 	for a in held.keys():
 		Input.action_release(a)
 	held.clear()
+	release_later.clear()
+	release_now.clear()
 	touches.clear()
 	stick_vec = Vector2.ZERO
 
@@ -53,7 +63,7 @@ func _press(action: String, on: bool) -> void:
 		Input.action_press(action)
 	elif not on and held.has(action):
 		held.erase(action)
-		Input.action_release(action)
+		release_later.append(action)
 
 func _apply_stick() -> void:
 	var v := stick_vec

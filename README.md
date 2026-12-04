@@ -48,8 +48,10 @@ On phones and tablets, touch buttons show up in fights (stick on the left, punch
 - **Story mode:** a prologue, 12 chapters and an epilogue, with story choices and training montages. The ending is bittersweet: good, but not happy.
 - **Side stories:** 6 short stories about Tess, Tomo, Rook, Mina, Nori and Bram. They unlock as the story goes on.
 - **Fighting:** rounds, stamina, guard/parry/duck/slip, combo routes, specials, knockdowns. Enemies use Sparks: fire, ice, lightning, teleport, gravity, clones, stone skin, healing, booster surges.
-- **Gym (between chapters):** 3 training minigames (heavy bag rhythm, jump rope, mitt drills), 5 upgradeable stats, a sparring board with 31 rematches.
-- **BOT FIGHT:** Versus (you vs a bot), Watch (bot vs bot), Survival (how many in a row?) and Training. Fighters you beat in the story join the roster.
+- **Gym (between chapters):** 3 training minigames, a gear shop (heavy bag rhythm, jump rope, mitt drills), 5 upgradeable stats, a sparring board with 31 rematches.
+- **BOT FIGHT:** Versus (you vs a bot), Watch (bot vs bot), Survival (how many in a row?) and Training. Kego, Patrko and Alien are playable from the start. Fighters you beat in the story join the roster.
+- **Gear Shop:** buy glove and shorts sets for Kego with GP. Each set gives a small bonus.
+- **Jukebox:** play any song from the title screen.
 - **Difficulty:** Easy / Normal / Hard, and an optional Assist retry after a loss.
 - **Languages:** English and Arabic.
 - Everything (art, music, sound effects) is generated in code. There are no image or audio files.

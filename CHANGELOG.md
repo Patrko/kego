@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.2.0 - 2026-12-04
+- Phone fix: quick taps now work in menus and on the touch buttons (web and Android).
+- "Turn your phone" hint when a phone is held upright.
+- Arabic text now uses a pixel look that matches the English font.
+- Kego's skin color is now #DBAC90.
+- New BOT FIGHT fighters: Patrko (the Starfish) and Alien (best friend from space). Both are playable from the start.
+- New stages: Star Beach and Space.
+- 5 new songs and a Jukebox on the title screen.
+- Gear Shop in the gym: 7 glove and shorts sets, each with a small bonus.
+- New hub music after chapter 10, new Survival and BOT FIGHT music.
+
 ## v1.1.0 - 2026-12-03
 - Fighting: combo routes with bonus damage, new moves Overhand (Up+K) and Liver Shot (Down+L), a Combo Book in the gym.
 - Anti-spam: repeating the same punch loses damage, whiffs cost stamina, and the CPU learns to block spam.
