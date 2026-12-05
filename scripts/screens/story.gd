@@ -31,6 +31,10 @@ var letterbox := 0.0
 var letterbox_on := false
 var scroll_speed := 0.0
 var side := false
+# Autosave: the spot in the story is saved about once a second while reading,
+# so Continue brings you back to the line you were on (not the chapter start).
+var _save_dirty := false
+var _save_t := 0.0
 
 ## Montage animations: actor cycles through poses, with an optional prop.
 const ANIMS := {
@@ -101,6 +105,8 @@ func _ready() -> void:
 	_run()
 
 func _checkpoint() -> void:
+	_save_dirty = false
+	_save_t = 0.0
 	var list := []
 	for id in actors:
 		list.append(actors[id].duplicate())
@@ -254,6 +260,7 @@ func _exec(c: Dictionary) -> bool:
 				items.append({"id": o["label"], "label": o["text"]})
 			choice_menu = Menu.new(items)
 			waiting = "choice"
+			_save_dirty = true
 			return true
 		"fight":
 			_checkpoint()
@@ -319,6 +326,7 @@ func _chapter_end() -> void:
 		Game.goto("hub", {"chapter_done": Data.chapters[chapter].get("title", "")})
 
 func _start_say(c: Dictionary) -> void:
+	_save_dirty = true
 	say = c
 	shown = 0.0
 	waiting = "say"
@@ -351,7 +359,12 @@ func tick(delta: float) -> void:
 			act["walking"] = false
 	var mp := pointer()
 	var tap_menu := pressed("tap") and Rect2(0, 0, 70, 13).has_point(mp)
+	_save_t += delta
+	if _save_dirty and _save_t >= 1.0 and waiting in ["say", "choice"]:
+		_checkpoint()
 	if (pressed("pause") or tap_menu) and waiting in ["say", "choice", "wait"]:
+		if waiting in ["say", "choice"]:
+			_checkpoint()
 		Game.goto("hub")
 		return
 	var skip_zone := Rect2(250, 0, 70, 13).has_point(mp)

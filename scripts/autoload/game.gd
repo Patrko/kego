@@ -2,7 +2,7 @@ extends Node
 ## Global game state: input map, settings, save/load (with version migration),
 ## player progression, and the online update check.
 
-const VERSION := "1.2.0"
+const VERSION := "1.2.1"
 const SAVE_VERSION := 2
 ## Story chapter files added after v1.0 (inserted before this index). Used to move old saves.
 const INSERTED_CHAPTER_AT := 9

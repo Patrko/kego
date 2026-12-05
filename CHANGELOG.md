@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.2.1 - 2026-12-05
+- Continue fix: the story now saves your spot about once a second while you read, so Continue brings you back to the line you were on. Before, it went back to the last fight or the chapter start.
+- Leaving the story for the gym (ESC or the MENU tap) also saves your spot.
+
 ## v1.2.0 - 2026-12-04
 - Phone fix: quick taps now work in menus and on the touch buttons (web and Android).
 - "Turn your phone" hint when a phone is held upright.
